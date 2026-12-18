@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0C0D13"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="OneGlass UI"
+            android:textColor="#F5F6FE"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Стеклянные виджеты Samsung One UI с реальными данными телефона."
+            android:textColor="#9A9DB6"
+            android:textSize="14sp" />
+
+        <!-- Weather City Config -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="Город для виджета погоды (Open-Meteo)"
+            android:textColor="#E5E6F8"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/input_city"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_glass_card"
+                android:hint="Например: Облучье"
+                android:inputType="textCapWords"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#888BA6"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btn_save_city"
+                android:layout_width="wrap_content"
+                android:layout_height="46dp"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="#C5C2F0"
+                android:text="Обновить"
+                android:textAllCaps="false"
+                android:textColor="#13141F" />
+        </LinearLayout>
+
+        <!-- Real Data Permissions -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Доступы для реальных данных"
+            android:textColor="#E5E6F8"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_perm_usage"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#1E2030"
+            android:text="1. Доступ к экранному времени (Цифр. благополучие)"
+            android:textAllCaps="false"
+            android:textColor="#F2F3FA" />
+
+        <Button
+            android:id="@+id/btn_perm_dnd"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:backgroundTint="#1E2030"
+            android:text="2. Доступ к режиму «Не беспокоить» (для «Сон»)"
+            android:textAllCaps="false"
+            android:textColor="#F2F3FA" />
+
+        <Button
+            android:id="@+id/btn_perm_bt"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:backgroundTint="#1E2030"
+            android:text="3. Доступ к Bluetooth (заряд Galaxy Buds / Watch)"
+            android:textAllCaps="false"
+            android:textColor="#F2F3FA" />
+
+        <!-- One-Tap Pin Widgets to Samsung One UI Home Screen -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Добавить виджеты на рабочий стол One UI"
+            android:textColor="#E5E6F8"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/widget_pin_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical" />
+
+    </LinearLayout>
+</ScrollView>

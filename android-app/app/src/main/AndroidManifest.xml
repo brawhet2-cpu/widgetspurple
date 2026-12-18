@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher_oneglass"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_launcher_oneglass"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.OneGlass">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 1. Sleep Mode 2x1 -->
+        <receiver
+            android:name=".widgets.SleepWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_sleep_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.oneglass.widgets.ACTION_TOGGLE_SLEEP" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sleep" />
+        </receiver>
+
+        <!-- 2. Screen Time 2x2 -->
+        <receiver
+            android:name=".widgets.ScreenTimeWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_screentime_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.oneglass.widgets.ACTION_REFRESH_SCREENTIME" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_screentime" />
+        </receiver>
+
+        <!-- 3. Analog Clock 2x2 -->
+        <receiver
+            android:name=".widgets.AnalogClockWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_clock_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_clock" />
+        </receiver>
+
+        <!-- 4. Battery Circles 2x1 -->
+        <receiver
+            android:name=".widgets.BatteryWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_battery_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.oneglass.widgets.ACTION_REFRESH_BATTERY" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_battery" />
+        </receiver>
+
+        <!-- 5. Device Care Optimization 4x1 -->
+        <receiver
+            android:name=".widgets.DeviceCareWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_devicecare_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.oneglass.widgets.ACTION_OPTIMIZE_DEVICE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_devicecare" />
+        </receiver>
+
+        <!-- 6. Weather & Clock 4x1 -->
+        <receiver
+            android:name=".widgets.WeatherClockWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_weather_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.oneglass.widgets.ACTION_REFRESH_WEATHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_weather" />
+        </receiver>
+
+        <!-- 7. Quick Power Actions 2x1 -->
+        <receiver
+            android:name=".widgets.QuickPowerWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_quickpower_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.oneglass.widgets.ACTION_TOGGLE_POWER" />
+                <action android:name="com.oneglass.widgets.ACTION_TOGGLE_TORCH" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_quickpower" />
+        </receiver>
+    </application>
+</manifest>

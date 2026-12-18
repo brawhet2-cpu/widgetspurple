@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OneGlass UI</string>
+    <string name="widget_sleep_label">OneGlass · Сон (2×1)</string>
+    <string name="widget_screentime_label">OneGlass · Экранное время (2×2)</string>
+    <string name="widget_clock_label">OneGlass · Аналоговые часы (2×2)</string>
+    <string name="widget_battery_label">OneGlass · Батарея (2×1)</string>
+    <string name="widget_devicecare_label">OneGlass · Оптимизация (4×1)</string>
+    <string name="widget_weather_label">OneGlass · Погода и время (4×1)</string>
+    <string name="widget_quickpower_label">OneGlass · Быстрые действия (2×1)</string>
+</resources>

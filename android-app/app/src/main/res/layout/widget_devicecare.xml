@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/devicecare_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_glass_capsule"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="10dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <ImageView
+        android:id="@+id/devicecare_broom"
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:background="@drawable/bg_glass_well_active"
+        android:contentDescription="Оптимизировать"
+        android:padding="11dp"
+        android:src="@drawable/ic_broom" />
+
+    <TextView
+        android:id="@+id/devicecare_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:ellipsize="end"
+        android:maxWidth="84dp"
+        android:maxLines="1"
+        android:text="Оптимиз..."
+        android:textColor="#F4F5FC"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <ImageView
+        android:id="@+id/devicecare_bars"
+        android:layout_width="0dp"
+        android:layout_height="46dp"
+        android:layout_weight="1"
+        android:contentDescription="Хранилище и ОЗУ"
+        android:scaleType="fitXY" />
+</LinearLayout>

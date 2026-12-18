@@ -1,0 +1,6 @@
+{
+  "name": "OneGlass UI",
+  "description": "Интерактивная студия редизайна виджетов Samsung One UI в полупрозрачном матово-лавандовом стеклянном стиле.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
