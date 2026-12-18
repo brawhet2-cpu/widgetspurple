@@ -102,20 +102,28 @@ export const ExportView: React.FC<ExportViewProps> = ({ theme, data }) => {
 
         <div className="mt-4 grid grid-cols-1 gap-3 border-t border-white/[0.08] pt-4 text-[12px] text-[#cfd1e6] sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="font-semibold text-[#f4f5fc]">Батарея и Bluetooth</div>
-            <div className="mt-0.5 text-[#989bb5]">Реальный заряд Galaxy и наушников Buds/Watch</div>
+            <div className="font-semibold text-[#f4f5fc]">Батарея и Оптимизация</div>
+            <div className="mt-0.5 text-[#989bb5]">
+              Живые заряд, ОЗУ и память · открывают «Обслуживание устройства» Samsung
+            </div>
           </div>
           <div>
-            <div className="font-semibold text-[#f4f5fc]">Память и ОЗУ</div>
-            <div className="mt-0.5 text-[#989bb5]">Живые данные StatFs и ActivityManager</div>
+            <div className="font-semibold text-[#f4f5fc]">Экранное время</div>
+            <div className="mt-0.5 text-[#989bb5]">
+              Статистика за сегодня · открывает «Цифровое благополучие» Samsung
+            </div>
           </div>
           <div>
-            <div className="font-semibold text-[#f4f5fc]">Экранное время и Сон</div>
-            <div className="mt-0.5 text-[#989bb5]">UsageStatsManager за сегодня и режим «Не беспокоить»</div>
+            <div className="font-semibold text-[#f4f5fc]">Сон и Быстрая зарядка</div>
+            <div className="mt-0.5 text-[#989bb5]">
+              Оба виджета открывают «Режимы и сценарии» Samsung (молния — быстрая зарядка)
+            </div>
           </div>
           <div>
-            <div className="font-semibold text-[#f4f5fc]">Погода, часы и фонарик</div>
-            <div className="mt-0.5 text-[#989bb5]">Живая погода Open-Meteo, системные часы и LED</div>
+            <div className="font-semibold text-[#f4f5fc]">Погода и Часы</div>
+            <div className="mt-0.5 text-[#989bb5]">
+              Живая погода Open-Meteo · открывают «Погоду» и «Часы» Samsung
+            </div>
           </div>
         </div>
       </div>

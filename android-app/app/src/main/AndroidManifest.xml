@@ -12,6 +12,16 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
 
+    <queries>
+        <package android:name="com.samsung.android.app.routines" />
+        <package android:name="com.samsung.android.forest" />
+        <package android:name="com.google.android.apps.wellbeing" />
+        <package android:name="com.sec.android.app.clockpackage" />
+        <package android:name="com.samsung.android.lool" />
+        <package android:name="com.sec.android.daemonapp" />
+        <package android:name="com.samsung.android.weather" />
+    </queries>
+
     <application
         android:allowBackup="true"
         android:icon="@drawable/ic_launcher_oneglass"
@@ -51,6 +61,7 @@
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="com.oneglass.widgets.ACTION_REFRESH_SCREENTIME" />
+                <action android:name="com.oneglass.widgets.ACTION_OPEN_WELLBEING" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -64,6 +75,7 @@
             android:label="@string/widget_clock_label">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.oneglass.widgets.ACTION_OPEN_CLOCK" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -106,21 +118,23 @@
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="com.oneglass.widgets.ACTION_REFRESH_WEATHER" />
+                <action android:name="com.oneglass.widgets.ACTION_OPEN_WEATHER" />
+                <action android:name="com.oneglass.widgets.ACTION_OPEN_WEATHER_CLOCK" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_info_weather" />
         </receiver>
 
-        <!-- 7. Quick Power Actions 2x1 -->
+        <!-- 7. Modes & Routines Fast Charge 2x1 -->
         <receiver
             android:name=".widgets.QuickPowerWidgetProvider"
             android:exported="true"
             android:label="@string/widget_quickpower_label">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.oneglass.widgets.ACTION_TOGGLE_POWER" />
-                <action android:name="com.oneglass.widgets.ACTION_TOGGLE_TORCH" />
+                <action android:name="com.oneglass.widgets.ACTION_OPEN_ROUTINES_FAST_CHARGE" />
+                <action android:name="com.oneglass.widgets.ACTION_OPEN_ROUTINES_SLOT" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"

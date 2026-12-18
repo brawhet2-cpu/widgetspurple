@@ -7,5 +7,5 @@
     <string name="widget_battery_label">OneGlass · Батарея (2×1)</string>
     <string name="widget_devicecare_label">OneGlass · Оптимизация (4×1)</string>
     <string name="widget_weather_label">OneGlass · Погода и время (4×1)</string>
-    <string name="widget_quickpower_label">OneGlass · Быстрые действия (2×1)</string>
+    <string name="widget_quickpower_label">OneGlass · Сценарии / Быстрая зарядка (2×1)</string>
 </resources>

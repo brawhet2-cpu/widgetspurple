@@ -13,14 +13,15 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
 import android.widget.RemoteViews
-import com.oneglass.widgets.MainActivity
 import com.oneglass.widgets.R
+import com.oneglass.widgets.SamsungAppLauncher
 import java.util.Calendar
 
 class ScreenTimeWidgetProvider : AppWidgetProvider() {
 
     companion object {
         const val ACTION_REFRESH_SCREENTIME = "com.oneglass.widgets.ACTION_REFRESH_SCREENTIME"
+        const val ACTION_OPEN_WELLBEING = "com.oneglass.widgets.ACTION_OPEN_WELLBEING"
 
         fun updateWidget(context: Context, manager: AppWidgetManager, widgetId: Int) {
             val views = RemoteViews(context.packageName, R.layout.widget_screentime)
@@ -53,8 +54,10 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.screentime_refresh, refreshPi)
 
-            val openIntent = Intent(context, MainActivity::class.java)
-            val openPi = PendingIntent.getActivity(
+            val openIntent = Intent(context, ScreenTimeWidgetProvider::class.java).apply {
+                action = ACTION_OPEN_WELLBEING
+            }
+            val openPi = PendingIntent.getBroadcast(
                 context,
                 1003,
                 openIntent,
@@ -122,7 +125,6 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
             val paint = Paint(Paint.ANTI_ALIAS_FLAG)
             val radius = h / 2f
 
-            // Track
             paint.color = Color.argb(115, 16, 17, 26)
             canvas.drawRoundRect(RectF(0f, 0f, w.toFloat(), h.toFloat()), radius, radius, paint)
 
@@ -157,10 +159,15 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
-        if (intent.action == ACTION_REFRESH_SCREENTIME) {
-            val manager = AppWidgetManager.getInstance(context)
-            val ids = manager.getAppWidgetIds(ComponentName(context, ScreenTimeWidgetProvider::class.java))
-            ids.forEach { updateWidget(context, manager, it) }
+        when (intent.action) {
+            ACTION_REFRESH_SCREENTIME -> {
+                val manager = AppWidgetManager.getInstance(context)
+                val ids = manager.getAppWidgetIds(ComponentName(context, ScreenTimeWidgetProvider::class.java))
+                ids.forEach { updateWidget(context, manager, it) }
+            }
+            ACTION_OPEN_WELLBEING -> {
+                SamsungAppLauncher.openDigitalWellbeing(context)
+            }
         }
     }
 }

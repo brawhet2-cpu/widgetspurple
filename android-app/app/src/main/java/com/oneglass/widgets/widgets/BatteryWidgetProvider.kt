@@ -22,6 +22,7 @@ import android.os.Build
 import android.widget.RemoteViews
 import androidx.core.content.ContextCompat
 import com.oneglass.widgets.R
+import com.oneglass.widgets.SamsungAppLauncher
 
 class BatteryWidgetProvider : AppWidgetProvider() {
 
@@ -156,6 +157,7 @@ class BatteryWidgetProvider : AppWidgetProvider() {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, BatteryWidgetProvider::class.java))
             ids.forEach { updateWidget(context, manager, it) }
+            SamsungAppLauncher.openBatteryCare(context)
         }
     }
 }

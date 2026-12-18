@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.widget.RemoteViews
 import com.oneglass.widgets.R
+import com.oneglass.widgets.SamsungAppLauncher
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -18,6 +19,8 @@ class WeatherClockWidgetProvider : AppWidgetProvider() {
 
     companion object {
         const val ACTION_REFRESH_WEATHER = "com.oneglass.widgets.ACTION_REFRESH_WEATHER"
+        const val ACTION_OPEN_WEATHER = "com.oneglass.widgets.ACTION_OPEN_WEATHER"
+        const val ACTION_OPEN_WEATHER_CLOCK = "com.oneglass.widgets.ACTION_OPEN_WEATHER_CLOCK"
         private val executor = Executors.newSingleThreadExecutor()
 
         fun renderCached(context: Context, manager: AppWidgetManager, widgetId: Int) {
@@ -29,16 +32,27 @@ class WeatherClockWidgetProvider : AppWidgetProvider() {
             views.setTextViewText(R.id.weather_city, city)
             views.setTextViewText(R.id.weather_temp, temp)
 
-            val refreshIntent = Intent(context, WeatherClockWidgetProvider::class.java).apply {
-                action = ACTION_REFRESH_WEATHER
-            }
-            val pi = PendingIntent.getBroadcast(
+            val weatherPi = PendingIntent.getBroadcast(
                 context,
                 1006,
-                refreshIntent,
+                Intent(context, WeatherClockWidgetProvider::class.java).apply {
+                    action = ACTION_OPEN_WEATHER
+                },
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
-            views.setOnClickPendingIntent(R.id.weather_root, pi)
+            views.setOnClickPendingIntent(R.id.weather_icon, weatherPi)
+            views.setOnClickPendingIntent(R.id.weather_info_section, weatherPi)
+
+            val clockPi = PendingIntent.getBroadcast(
+                context,
+                1010,
+                Intent(context, WeatherClockWidgetProvider::class.java).apply {
+                    action = ACTION_OPEN_WEATHER_CLOCK
+                },
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            views.setOnClickPendingIntent(R.id.weather_clock_section, clockPi)
+
             manager.updateAppWidget(widgetId, views)
         }
 
@@ -104,9 +118,19 @@ class WeatherClockWidgetProvider : AppWidgetProvider() {
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
-        if (intent.action == ACTION_REFRESH_WEATHER) {
-            val pendingResult = goAsync()
-            fetchAndRefresh(context) { pendingResult.finish() }
+        when (intent.action) {
+            ACTION_REFRESH_WEATHER -> {
+                val pendingResult = goAsync()
+                fetchAndRefresh(context) { pendingResult.finish() }
+            }
+            ACTION_OPEN_WEATHER -> {
+                SamsungAppLauncher.openWeather(context)
+                val pendingResult = goAsync()
+                fetchAndRefresh(context) { pendingResult.finish() }
+            }
+            ACTION_OPEN_WEATHER_CLOCK -> {
+                SamsungAppLauncher.openClock(context)
+            }
         }
     }
 }

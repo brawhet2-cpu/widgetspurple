@@ -7,9 +7,9 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.provider.Settings
 import android.widget.RemoteViews
 import com.oneglass.widgets.R
+import com.oneglass.widgets.SamsungAppLauncher
 
 class SleepWidgetProvider : AppWidgetProvider() {
 
@@ -57,12 +57,8 @@ class SleepWidgetProvider : AppWidgetProvider() {
                     if (currentlyOn) NotificationManager.INTERRUPTION_FILTER_ALL
                     else NotificationManager.INTERRUPTION_FILTER_PRIORITY
                 )
-            } else {
-                val settingsIntent = Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS).apply {
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                }
-                context.startActivity(settingsIntent)
             }
+            SamsungAppLauncher.openModesAndRoutines(context)
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, SleepWidgetProvider::class.java))
             ids.forEach { updateWidget(context, manager, it) }

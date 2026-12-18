@@ -18,6 +18,7 @@ import android.os.Environment
 import android.os.StatFs
 import android.widget.RemoteViews
 import com.oneglass.widgets.R
+import com.oneglass.widgets.SamsungAppLauncher
 import java.util.Locale
 
 class DeviceCareWidgetProvider : AppWidgetProvider() {
@@ -154,6 +155,7 @@ class DeviceCareWidgetProvider : AppWidgetProvider() {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, DeviceCareWidgetProvider::class.java))
             ids.forEach { updateWidget(context, manager, it) }
+            SamsungAppLauncher.openDeviceCare(context)
         }
     }
 }

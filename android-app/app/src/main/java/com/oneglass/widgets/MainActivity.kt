@@ -78,7 +78,7 @@ class MainActivity : AppCompatActivity() {
             "Заряд батареи (2×1)" to BatteryWidgetProvider::class.java,
             "Оптимизация ОЗУ и памяти (4×1)" to DeviceCareWidgetProvider::class.java,
             "Погода и время (4×1)" to WeatherClockWidgetProvider::class.java,
-            "Быстрые действия (2×1)" to QuickPowerWidgetProvider::class.java
+            "Сценарии · Быстрая зарядка (2×1)" to QuickPowerWidgetProvider::class.java
         )
 
         val manager = AppWidgetManager.getInstance(this)
