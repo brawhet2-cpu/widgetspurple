@@ -54,27 +54,21 @@ object ScenarioWidgetHelper {
         val audio = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
         val ringerMode = audio.ringerMode
 
-        val (iconRes, statusText, isActive) = when (actionType) {
-            ACTION_SAMSUNG_ROUTINES -> Triple(R.drawable.ic_bolt_white, "Режимы Samsung", true)
-            ACTION_WIFI_PANEL -> Triple(R.drawable.ic_wifi, "Панель Wi-Fi", false)
-            ACTION_BLUETOOTH -> Triple(R.drawable.ic_bluetooth, "Bluetooth", false)
+        val (iconRes, isActive) = when (actionType) {
+            ACTION_SAMSUNG_ROUTINES -> R.drawable.ic_bolt_white to true
+            ACTION_WIFI_PANEL -> R.drawable.ic_wifi to false
+            ACTION_BLUETOOTH -> R.drawable.ic_bluetooth to false
             ACTION_RINGER_TOGGLE -> {
-                when (ringerMode) {
-                    AudioManager.RINGER_MODE_SILENT -> Triple(R.drawable.ic_sound_off, "Без звука", true)
-                    AudioManager.RINGER_MODE_VIBRATE -> Triple(R.drawable.ic_sound_off, "Вибрация", true)
-                    else -> Triple(R.drawable.ic_sound_off, "Звук вкл.", false)
-                }
+                val muted = ringerMode == AudioManager.RINGER_MODE_SILENT ||
+                    ringerMode == AudioManager.RINGER_MODE_VIBRATE
+                R.drawable.ic_sound_off to muted
             }
-            ACTION_LAUNCH_APP -> {
-                val appName = resolveAppLabel(context, pkg)
-                Triple(R.drawable.ic_apps, appName.ifEmpty { "Приложение" }, false)
-            }
-            else -> Triple(R.drawable.ic_bolt_white, "Нажмите", false)
+            ACTION_LAUNCH_APP -> R.drawable.ic_apps to false
+            else -> R.drawable.ic_bolt_white to false
         }
 
         val views = RemoteViews(context.packageName, R.layout.widget_scenario)
         views.setTextViewText(R.id.scenario_title, title)
-        views.setTextViewText(R.id.scenario_status, statusText)
         views.setImageViewResource(R.id.scenario_icon, iconRes)
         views.setInt(
             R.id.scenario_icon,

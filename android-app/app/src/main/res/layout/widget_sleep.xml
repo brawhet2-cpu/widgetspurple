@@ -1,69 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/sleep_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/bg_glass_capsule"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:padding="8dp">
+    android:layout_height="match_parent">
 
-    <!-- Large 54dp circle + 10dp active indicator dot at top-right -->
-    <FrameLayout
-        android:layout_width="54dp"
-        android:layout_height="54dp">
-
-        <ImageView
-            android:id="@+id/sleep_icon"
-            android:layout_width="54dp"
-            android:layout_height="54dp"
-            android:background="@drawable/bg_glass_well"
-            android:contentDescription="@string/widget_sleep_label"
-            android:padding="13dp"
-            android:src="@drawable/ic_moon_sleep" />
-
-        <ImageView
-            android:id="@+id/sleep_active_dot"
-            android:layout_width="10dp"
-            android:layout_height="10dp"
-            android:layout_gravity="top|end"
-            android:layout_marginTop="2dp"
-            android:layout_marginEnd="2dp"
-            android:contentDescription="@null"
-            android:src="@drawable/ic_dot_active"
-            android:visibility="gone" />
-    </FrameLayout>
-
+    <!-- 76dp capsule with 6dp padding and 64dp concentric circle (6 + 64 + 6 = 76dp) -->
     <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="6dp"
-        android:layout_weight="1"
-        android:orientation="vertical">
+        android:layout_width="match_parent"
+        android:layout_height="76dp"
+        android:layout_gravity="center_vertical"
+        android:background="@drawable/bg_glass_capsule"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="6dp">
 
-        <TextView
-            android:id="@+id/sleep_title"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:includeFontPadding="false"
-            android:maxLines="1"
-            android:text="Сон"
-            android:textColor="#FFFFFFFF"
-            android:textSize="17sp"
-            android:textStyle="bold" />
+        <FrameLayout
+            android:layout_width="64dp"
+            android:layout_height="64dp">
 
-        <TextView
-            android:id="@+id/sleep_status"
-            android:layout_width="match_parent"
+            <ImageView
+                android:id="@+id/sleep_icon"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:background="@drawable/bg_glass_well"
+                android:contentDescription="@string/widget_sleep_label"
+                android:padding="18dp"
+                android:src="@drawable/ic_moon_sleep" />
+
+            <ImageView
+                android:id="@+id/sleep_active_dot"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="3dp"
+                android:layout_marginEnd="3dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_dot_active"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
-            android:ellipsize="end"
-            android:includeFontPadding="false"
-            android:maxLines="1"
-            android:text="Выкл."
-            android:textColor="#CCFFFFFF"
-            android:textSize="14sp" />
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/sleep_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="Сон"
+                android:textColor="#FFFFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/sleep_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="Выкл."
+                android:textColor="#AAFFFFFF"
+                android:textSize="13sp" />
+        </LinearLayout>
     </LinearLayout>
-</LinearLayout>
+</FrameLayout>

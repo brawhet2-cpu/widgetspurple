@@ -127,13 +127,13 @@ class MainActivity : AppCompatActivity() {
         val usageOk = ScreenTimeWidgetProvider.hasUsageAccess(this)
         statusPermUsage.text = if (usageOk) "Выдано" else "Не выдано"
         statusPermUsage.setTextColor(
-            if (usageOk) Color.parseColor("#B9A2FF") else Color.parseColor("#CCFFFFFF")
+            if (usageOk) Color.parseColor("#C4B7D6") else Color.parseColor("#CCFFFFFF")
         )
 
         val dndOk = SleepWidgetProvider.isDndGranted(this)
         statusPermDnd.text = if (dndOk) "Выдано" else "Не выдано"
         statusPermDnd.setTextColor(
-            if (dndOk) Color.parseColor("#B9A2FF") else Color.parseColor("#CCFFFFFF")
+            if (dndOk) Color.parseColor("#C4B7D6") else Color.parseColor("#CCFFFFFF")
         )
     }
 

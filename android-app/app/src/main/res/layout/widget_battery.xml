@@ -2,14 +2,21 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/battery_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/bg_glass_capsule"
-    android:padding="6dp">
+    android:layout_height="match_parent">
 
-    <ImageView
-        android:id="@+id/battery_canvas"
+    <!-- 76dp capsule with 6dp padding so the 64dp battery rings sit concentrically inside -->
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:contentDescription="@string/widget_battery_label"
-        android:scaleType="fitCenter" />
+        android:layout_height="76dp"
+        android:layout_gravity="center_vertical"
+        android:background="@drawable/bg_glass_capsule"
+        android:padding="6dp">
+
+        <ImageView
+            android:id="@+id/battery_canvas"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/widget_battery_label"
+            android:scaleType="fitCenter" />
+    </FrameLayout>
 </FrameLayout>

@@ -211,17 +211,17 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
             val paint = Paint(Paint.ANTI_ALIAS_FLAG)
             val radius = h / 2f
 
-            // Track background (#26FFFFFF)
-            paint.color = Color.parseColor("#26FFFFFF")
+            // Track background (#22FFFFFF)
+            paint.color = Color.parseColor("#22FFFFFF")
             canvas.drawRoundRect(RectF(0f, 0f, w.toFloat(), h.toFloat()), radius, radius, paint)
 
             if (values.isEmpty()) return bmp
 
             val sum = values.sum().coerceAtLeast(1f) * 1.14f
             val colors = intArrayOf(
-                Color.parseColor("#8A6FE8"),
-                Color.parseColor("#A992FA"),
-                Color.parseColor("#6EC6FF")
+                Color.parseColor("#9E8FB2"),
+                Color.parseColor("#C4B7D6"),
+                Color.parseColor("#786D8A")
             )
 
             canvas.save()

@@ -20,7 +20,7 @@
         android:maxLines="1"
         android:textAllCaps="true"
         android:textColor="#EEFFFFFF"
-        android:textSize="13.5sp"
+        android:textSize="12.5sp"
         android:textStyle="bold" />
 
     <FrameLayout

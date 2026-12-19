@@ -4,26 +4,26 @@
     android:height="180dp"
     android:viewportWidth="120"
     android:viewportHeight="120">
-    <!-- Full-size circular frosted inner dial filling almost entire 120x120 viewport -->
+    <!-- Full-size circular frosted inner dial -->
     <path
-        android:fillColor="#26FFFFFF"
-        android:strokeColor="#3DFFFFFF"
-        android:strokeWidth="1.4"
+        android:fillColor="#22FFFFFF"
+        android:strokeColor="#26FFFFFF"
+        android:strokeWidth="1.2"
         android:pathData="M60,2.5 A57.5,57.5 0 1,1 59.99,2.5 Z" />
 
-    <!-- 4 bold high-contrast cardinal hour ticks -->
-    <path android:strokeColor="#F5FFFFFF" android:strokeWidth="3.4" android:strokeLineCap="round" android:pathData="M60,8 L60,18.5" />
-    <path android:strokeColor="#F5FFFFFF" android:strokeWidth="3.4" android:strokeLineCap="round" android:pathData="M112,60 L101.5,60" />
-    <path android:strokeColor="#F5FFFFFF" android:strokeWidth="3.4" android:strokeLineCap="round" android:pathData="M60,112 L60,101.5" />
-    <path android:strokeColor="#F5FFFFFF" android:strokeWidth="3.4" android:strokeLineCap="round" android:pathData="M8,60 L18.5,60" />
+    <!-- 4 refined cardinal hour ticks (#66FFFFFF) -->
+    <path android:strokeColor="#66FFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M60,8.5 L60,17.5" />
+    <path android:strokeColor="#66FFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M111.5,60 L102.5,60" />
+    <path android:strokeColor="#66FFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M60,111.5 L60,102.5" />
+    <path android:strokeColor="#66FFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M8.5,60 L17.5,60" />
 
-    <!-- 8 sharp regular hour ticks -->
-    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M86,15 L81.8,22.2" />
-    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M105,34 L97.8,38.2" />
-    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M105,86 L97.8,81.8" />
-    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M86,105 L81.8,97.8" />
-    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M34,105 L38.2,97.8" />
-    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M15,86 L22.2,81.8" />
-    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M15,34 L22.2,38.2" />
-    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M34,15 L38.2,22.2" />
+    <!-- 8 subtle intermediate hour ticks (#33FFFFFF) -->
+    <path android:strokeColor="#33FFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M85.8,15.4 L82.2,21.6" />
+    <path android:strokeColor="#33FFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M104.6,34.2 L98.4,37.8" />
+    <path android:strokeColor="#33FFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M104.6,85.8 L98.4,82.2" />
+    <path android:strokeColor="#33FFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M85.8,104.6 L82.2,98.4" />
+    <path android:strokeColor="#33FFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M34.2,104.6 L37.8,98.4" />
+    <path android:strokeColor="#33FFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M15.4,85.8 L21.6,82.2" />
+    <path android:strokeColor="#33FFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M15.4,34.2 L21.6,37.8" />
+    <path android:strokeColor="#33FFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M34.2,15.4 L37.8,21.6" />
 </vector>

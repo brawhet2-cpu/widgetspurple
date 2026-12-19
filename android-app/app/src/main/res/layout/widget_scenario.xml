@@ -1,69 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/scenario_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/bg_glass_capsule"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:padding="8dp">
+    android:layout_height="match_parent">
 
-    <!-- Large 54dp circle + 10dp active indicator dot at top-right -->
-    <FrameLayout
-        android:layout_width="54dp"
-        android:layout_height="54dp">
-
-        <ImageView
-            android:id="@+id/scenario_icon"
-            android:layout_width="54dp"
-            android:layout_height="54dp"
-            android:background="@drawable/bg_glass_well"
-            android:contentDescription="Сценарий"
-            android:padding="13dp"
-            android:src="@drawable/ic_bolt_white" />
-
-        <ImageView
-            android:id="@+id/scenario_active_dot"
-            android:layout_width="10dp"
-            android:layout_height="10dp"
-            android:layout_gravity="top|end"
-            android:layout_marginTop="2dp"
-            android:layout_marginEnd="2dp"
-            android:contentDescription="@null"
-            android:src="@drawable/ic_dot_active"
-            android:visibility="gone" />
-    </FrameLayout>
-
+    <!-- 76dp capsule with 6dp padding and 64dp concentric circle (6 + 64 + 6 = 76dp) -->
     <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="6dp"
-        android:layout_weight="1"
-        android:orientation="vertical">
+        android:layout_width="match_parent"
+        android:layout_height="76dp"
+        android:layout_gravity="center_vertical"
+        android:background="@drawable/bg_glass_capsule"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="6dp">
 
+        <FrameLayout
+            android:layout_width="64dp"
+            android:layout_height="64dp">
+
+            <ImageView
+                android:id="@+id/scenario_icon"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:background="@drawable/bg_glass_well"
+                android:contentDescription="Сценарий"
+                android:padding="18dp"
+                android:src="@drawable/ic_bolt_white" />
+
+            <ImageView
+                android:id="@+id/scenario_active_dot"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="3dp"
+                android:layout_marginEnd="3dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_dot_active"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- Single clean centered label (no duplicate subtitle) -->
         <TextView
             android:id="@+id/scenario_title"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="14dp"
+            android:layout_weight="1"
             android:ellipsize="end"
+            android:gravity="center_vertical"
             android:includeFontPadding="false"
-            android:maxLines="1"
+            android:lineSpacingExtra="2dp"
+            android:maxLines="2"
             android:text="Сценарий"
-            android:textColor="#FFFFFFFF"
-            android:textSize="17sp"
+            android:textColor="#F2FFFFFF"
+            android:textSize="15.5sp"
             android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/scenario_status"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
-            android:ellipsize="end"
-            android:includeFontPadding="false"
-            android:maxLines="1"
-            android:text="Нажмите"
-            android:textColor="#CCFFFFFF"
-            android:textSize="14sp" />
     </LinearLayout>
-</LinearLayout>
+</FrameLayout>

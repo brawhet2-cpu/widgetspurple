@@ -10,11 +10,9 @@ import android.content.IntentFilter
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
-import android.graphics.Shader
 import android.os.BatteryManager
 import android.widget.RemoteViews
 import com.oneglass.widgets.R
@@ -56,19 +54,20 @@ class BatteryWidgetProvider : AppWidgetProvider() {
         }
 
         private fun renderDualRings(phonePct: Int, isCharging: Boolean): Bitmap {
-            val w = 480
-            val h = 210
+            // 432x192 fills the 64dp inner height of the 76dp capsule concentrically
+            val w = 432
+            val h = 192
             val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(bmp)
 
-            val radius = 76f
+            val radius = 82f
             val stroke = 20f
-            val cy = 104f
+            val cy = 96f
 
-            // Left Ring: Smartphone Battery (fills almost full height)
+            // Left Ring: Smartphone Battery concentric with left capsule arc
             drawBatteryRing(
                 canvas = canvas,
-                cx = 132f,
+                cx = 96f,
                 cy = cy,
                 r = radius,
                 stroke = stroke,
@@ -76,10 +75,10 @@ class BatteryWidgetProvider : AppWidgetProvider() {
                 isCharging = isCharging
             )
 
-            // Right Ring: Large translucent secondary accessory slot (#26FFFFFF)
+            // Right Ring: Secondary accessory slot concentric with right capsule arc
             drawEmptyRing(
                 canvas = canvas,
-                cx = 348f,
+                cx = 336f,
                 cy = cy,
                 r = radius,
                 stroke = stroke
@@ -99,69 +98,61 @@ class BatteryWidgetProvider : AppWidgetProvider() {
         ) {
             val rect = RectF(cx - r, cy - r, cx + r, cy + r)
 
-            // Track (#26FFFFFF)
+            // Inactive track (#22FFFFFF)
             val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.STROKE
                 strokeWidth = stroke
                 strokeCap = Paint.Cap.ROUND
-                color = Color.parseColor("#26FFFFFF")
+                color = Color.parseColor("#22FFFFFF")
             }
             canvas.drawArc(rect, 135f, 270f, false, trackPaint)
 
-            // Active lavender gradient arc (#B9A2FF -> #8A6FE8)
+            // Flat solid muted dusty lavender arc (#9E8FB2, no gradient)
             val activePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.STROKE
                 strokeWidth = stroke
                 strokeCap = Paint.Cap.ROUND
-                shader = LinearGradient(
-                    cx - r,
-                    cy - r,
-                    cx + r,
-                    cy + r,
-                    Color.parseColor("#B9A2FF"),
-                    Color.parseColor("#8A6FE8"),
-                    Shader.TileMode.CLAMP
-                )
+                color = Color.parseColor("#9E8FB2")
             }
             val sweep = (pct.coerceIn(0, 100) / 100f) * 270f
             canvas.drawArc(rect, 135f, sweep, false, activePaint)
 
-            // Large crisp white phone icon in center
+            // Crisp white phone glyph in center
             val phonePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = Color.WHITE
                 style = Paint.Style.FILL
             }
-            val phoneRect = RectF(cx - 21f, cy - 42f, cx + 21f, cy + 16f)
+            val phoneRect = RectF(cx - 22f, cy - 44f, cx + 22f, cy + 16f)
             canvas.drawRoundRect(phoneRect, 8f, 8f, phonePaint)
 
-            // Speaker pill / charging bolt inside phone glyph
+            // Cutout matches frosted dark background (#212027)
             val innerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.parseColor("#1D1E2A")
+                color = Color.parseColor("#212027")
                 style = Paint.Style.FILL
             }
             if (isCharging) {
                 val bolt = Path().apply {
-                    moveTo(cx + 3f, cy - 30f)
-                    lineTo(cx - 10f, cy - 11f)
-                    lineTo(cx - 1f, cy - 11f)
+                    moveTo(cx + 3f, cy - 32f)
+                    lineTo(cx - 10f, cy - 12f)
+                    lineTo(cx - 1f, cy - 12f)
                     lineTo(cx - 4f, cy + 5f)
-                    lineTo(cx + 10f, cy - 15f)
-                    lineTo(cx + 1f, cy - 15f)
+                    lineTo(cx + 10f, cy - 16f)
+                    lineTo(cx + 1f, cy - 16f)
                     close()
                 }
                 canvas.drawPath(bolt, innerPaint)
             } else {
-                canvas.drawRoundRect(RectF(cx - 6f, cy - 35f, cx + 6f, cy - 31f), 2f, 2f, innerPaint)
+                canvas.drawRoundRect(RectF(cx - 6f, cy - 37f, cx + 6f, cy - 33f), 2f, 2f, innerPaint)
             }
 
-            // Large bold battery number in bottom ring opening (~16sp bold equivalent)
+            // Bold battery number in bottom ring opening
             val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = Color.WHITE
-                textSize = 44f
+                textSize = 46f
                 textAlign = Paint.Align.CENTER
                 isFakeBoldText = true
             }
-            canvas.drawText(pct.toString(), cx, cy + 72f, textPaint)
+            canvas.drawText(pct.toString(), cx, cy + 76f, textPaint)
         }
 
         private fun drawEmptyRing(
@@ -176,7 +167,7 @@ class BatteryWidgetProvider : AppWidgetProvider() {
                 style = Paint.Style.STROKE
                 strokeWidth = stroke
                 strokeCap = Paint.Cap.ROUND
-                color = Color.parseColor("#26FFFFFF")
+                color = Color.parseColor("#22FFFFFF")
             }
             canvas.drawArc(rect, 135f, 270f, false, trackPaint)
         }

@@ -37,7 +37,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Нажмите, чтобы дать доступ"
-                android:textColor="#CCB9A2FF"
+                android:textColor="#CCC4B7D6"
                 android:textSize="13.5sp" />
         </LinearLayout>
 
