@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="160dp"
-    android:height="160dp"
+    android:width="180dp"
+    android:height="180dp"
     android:viewportWidth="120"
     android:viewportHeight="120">
+    <!-- Thick bold hour hand -->
     <path
-        android:pathData="M60,60 L60,34"
-        android:strokeColor="#E6FFFFFF"
-        android:strokeWidth="5.2"
+        android:pathData="M60,60 L60,30"
+        android:strokeColor="#D9D3FF"
+        android:strokeWidth="7.2"
         android:strokeLineCap="round" />
 </vector>

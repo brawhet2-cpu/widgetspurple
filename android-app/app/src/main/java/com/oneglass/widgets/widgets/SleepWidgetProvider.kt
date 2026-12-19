@@ -8,6 +8,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
+import android.view.View
 import android.widget.RemoteViews
 import com.oneglass.widgets.R
 
@@ -31,6 +32,7 @@ class SleepWidgetProvider : AppWidgetProvider() {
                 "setBackgroundResource",
                 if (dndActive) R.drawable.bg_glass_well_active else R.drawable.bg_glass_well
             )
+            views.setViewVisibility(R.id.sleep_active_dot, if (dndActive) View.VISIBLE else View.GONE)
             views.setTextViewText(R.id.sleep_title, "Сон")
             views.setTextViewText(R.id.sleep_status, if (dndActive) "Вкл." else "Выкл.")
 

@@ -11,13 +11,16 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
-import android.graphics.drawable.BitmapDrawable
-import android.graphics.drawable.Drawable
 import android.os.Build
 import android.os.Process
 import android.provider.Settings
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.AbsoluteSizeSpan
 import android.view.View
 import android.widget.RemoteViews
 import com.oneglass.widgets.R
@@ -26,10 +29,9 @@ import java.util.Calendar
 
 class ScreenTimeWidgetProvider : AppWidgetProvider() {
 
-    private data class AppUsageRow(
+    private data class AppUsageItem(
         val label: String,
-        val durationMs: Long,
-        val icon: Bitmap?
+        val durationMs: Long
     )
 
     companion object {
@@ -70,9 +72,10 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.screentime_refresh, refreshPi)
 
             if (!hasUsageAccess(context)) {
-                views.setTextViewText(R.id.screentime_total, "—")
                 views.setViewVisibility(R.id.screentime_permission_box, View.VISIBLE)
                 views.setViewVisibility(R.id.screentime_apps_container, View.GONE)
+                views.setTextViewText(R.id.screentime_total, formatStyledDuration(0L))
+                views.setImageViewBitmap(R.id.screentime_bar, drawSegmentedBar(emptyList()))
 
                 val grantPi = PendingIntent.getBroadcast(
                     context,
@@ -92,28 +95,16 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
             views.setViewVisibility(R.id.screentime_apps_container, View.VISIBLE)
 
             val (topApps, totalMs) = queryTodayUsage(context)
-            views.setTextViewText(R.id.screentime_total, formatDuration(totalMs))
+            views.setTextViewText(R.id.screentime_total, formatStyledDuration(totalMs))
 
-            val iconIds = intArrayOf(R.id.app_icon_1, R.id.app_icon_2, R.id.app_icon_3)
             val nameIds = intArrayOf(R.id.app_name_1, R.id.app_name_2, R.id.app_name_3)
-            val timeIds = intArrayOf(R.id.app_time_1, R.id.app_time_2, R.id.app_time_3)
-
             for (i in 0 until 3) {
-                val row = topApps.getOrNull(i)
-                if (row != null) {
-                    views.setTextViewText(nameIds[i], row.label)
-                    views.setTextViewText(timeIds[i], formatDuration(row.durationMs))
-                    if (row.icon != null) {
-                        views.setImageViewBitmap(iconIds[i], row.icon)
-                    } else {
-                        views.setImageViewResource(iconIds[i], R.drawable.ic_apps)
-                    }
-                } else {
-                    views.setTextViewText(nameIds[i], "—")
-                    views.setTextViewText(timeIds[i], "")
-                    views.setImageViewResource(iconIds[i], R.drawable.ic_apps)
-                }
+                val item = topApps.getOrNull(i)
+                views.setTextViewText(nameIds[i], item?.label ?: "—")
             }
+
+            val segmentValues = topApps.map { it.durationMs.toFloat().coerceAtLeast(1f) }
+            views.setImageViewBitmap(R.id.screentime_bar, drawSegmentedBar(segmentValues))
 
             val openPi = PendingIntent.getBroadcast(
                 context,
@@ -128,7 +119,7 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
             manager.updateAppWidget(widgetId, views)
         }
 
-        private fun queryTodayUsage(context: Context): Pair<List<AppUsageRow>, Long> {
+        private fun queryTodayUsage(context: Context): Pair<List<AppUsageItem>, Long> {
             return try {
                 val usm = context.getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
                 val cal = Calendar.getInstance().apply {
@@ -140,7 +131,7 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
                 val startOfDay = cal.timeInMillis
                 val now = System.currentTimeMillis()
                 val stats = usm.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, startOfDay, now)
-                if (stats.isNullOrEmpty()) return emptyList<AppUsageRow>() to 0L
+                if (stats.isNullOrEmpty()) return emptyList<AppUsageItem>() to 0L
 
                 val pm = context.packageManager
                 val homeIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
@@ -155,7 +146,6 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
                     if (ms < 10_000L) continue
                     if (pkg == context.packageName || pkg in launcherPkgs) continue
                     if (pkg == "com.android.systemui" || pkg == "android") continue
-                    // Only count launchable user apps so system services don't pollute list
                     if (pm.getLaunchIntentForPackage(pkg) == null) continue
                     aggregated[pkg] = (aggregated[pkg] ?: 0L) + ms
                 }
@@ -164,53 +154,91 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
                 val top3 = aggregated.entries
                     .sortedByDescending { it.value }
                     .take(3)
-                    .mapNotNull { (pkg, ms) ->
-                        resolveAppRow(pm, pkg, ms)
-                    }
+                    .mapNotNull { (pkg, ms) -> resolveAppItem(pm, pkg, ms) }
 
                 top3 to totalMs
             } catch (_: Exception) {
-                emptyList<AppUsageRow>() to 0L
+                emptyList<AppUsageItem>() to 0L
             }
         }
 
-        private fun resolveAppRow(pm: PackageManager, pkg: String, ms: Long): AppUsageRow? {
+        private fun resolveAppItem(pm: PackageManager, pkg: String, ms: Long): AppUsageItem? {
             return try {
                 val appInfo = pm.getApplicationInfo(pkg, 0)
-                val humanLabel = pm.getApplicationLabel(appInfo).toString().trim()
+                val label = pm.getApplicationLabel(appInfo).toString().trim()
                     .ifEmpty { pkg.substringAfterLast('.') }
-                val iconDrawable = pm.getApplicationIcon(appInfo)
-                val bitmap = drawableToCircularBitmap(iconDrawable, 72)
-                AppUsageRow(label = humanLabel, durationMs = ms, icon = bitmap)
+                AppUsageItem(label = label, durationMs = ms)
             } catch (_: Exception) {
                 null
             }
         }
 
-        private fun drawableToCircularBitmap(drawable: Drawable, sizePx: Int): Bitmap {
-            val output = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
-            val canvas = Canvas(output)
-            val clipPath = Path().apply {
-                addOval(RectF(0f, 0f, sizePx.toFloat(), sizePx.toFloat()), Path.Direction.CW)
-            }
-            canvas.clipPath(clipPath)
-            if (drawable is BitmapDrawable && drawable.bitmap != null) {
-                val src = drawable.bitmap
-                val dst = RectF(0f, 0f, sizePx.toFloat(), sizePx.toFloat())
-                canvas.drawBitmap(src, null, dst, null)
-            } else {
-                drawable.setBounds(0, 0, sizePx, sizePx)
-                drawable.draw(canvas)
-            }
-            return output
-        }
-
-        private fun formatDuration(ms: Long): String {
-            val totalMinutes = (ms / 60_000L).toInt()
-            if (totalMinutes <= 0) return "0 м"
+        private fun formatStyledDuration(ms: Long): CharSequence {
+            val totalMinutes = (ms / 60_000L).toInt().coerceAtLeast(0)
             val hours = totalMinutes / 60
             val mins = totalMinutes % 60
-            return if (hours > 0) "$hours ч $mins м" else "$mins м"
+            val sb = SpannableStringBuilder()
+
+            fun appendNum(text: String) {
+                val start = sb.length
+                sb.append(text)
+                sb.setSpan(AbsoluteSizeSpan(26, true), start, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+
+            fun appendUnit(text: String) {
+                val start = sb.length
+                sb.append(text)
+                sb.setSpan(AbsoluteSizeSpan(15, true), start, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+
+            if (hours > 0) {
+                appendNum(hours.toString())
+                appendUnit(" ч. ")
+                appendNum(mins.toString())
+                appendUnit(" мин.")
+            } else {
+                appendNum(mins.toString())
+                appendUnit(" мин.")
+            }
+            return sb
+        }
+
+        private fun drawSegmentedBar(values: List<Float>): Bitmap {
+            val w = 480
+            val h = 56
+            val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(bmp)
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+            val radius = h / 2f
+
+            // Track background (#26FFFFFF)
+            paint.color = Color.parseColor("#26FFFFFF")
+            canvas.drawRoundRect(RectF(0f, 0f, w.toFloat(), h.toFloat()), radius, radius, paint)
+
+            if (values.isEmpty()) return bmp
+
+            val sum = values.sum().coerceAtLeast(1f) * 1.14f
+            val colors = intArrayOf(
+                Color.parseColor("#8A6FE8"),
+                Color.parseColor("#A992FA"),
+                Color.parseColor("#6EC6FF")
+            )
+
+            canvas.save()
+            val clipPath = Path().apply {
+                addRoundRect(RectF(0f, 0f, w.toFloat(), h.toFloat()), radius, radius, Path.Direction.CW)
+            }
+            canvas.clipPath(clipPath)
+
+            var left = 0f
+            values.forEachIndexed { idx, v ->
+                val segW = (v / sum) * w.toFloat()
+                paint.color = colors.getOrElse(idx) { colors.last() }
+                canvas.drawRect(left, 0f, left + segW, h.toFloat(), paint)
+                left += segW
+            }
+            canvas.restore()
+            return bmp
         }
     }
 

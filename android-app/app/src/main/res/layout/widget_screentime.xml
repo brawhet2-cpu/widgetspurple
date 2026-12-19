@@ -5,231 +5,163 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_glass_card"
     android:orientation="vertical"
-    android:paddingStart="16dp"
-    android:paddingEnd="16dp"
-    android:paddingTop="14dp"
-    android:paddingBottom="12dp">
+    android:padding="14dp">
 
-    <!-- Header Row: Title + Big Total Time + Refresh Circle -->
+    <!-- Top Row: Top 3 Apps with 9dp dots + 32dp Refresh Circle -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:orientation="horizontal">
 
+        <!-- Permission Prompt (shown only if PACKAGE_USAGE_STATS is not granted) -->
         <LinearLayout
+            android:id="@+id/screentime_permission_box"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Нет доступа"
+                android:textColor="#FFFFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Нажмите, чтобы дать доступ"
+                android:textColor="#CCB9A2FF"
+                android:textSize="13.5sp" />
+        </LinearLayout>
+
+        <!-- Top 3 Apps List (no icons, no dividers, bold 15sp white text + 9dp dots) -->
+        <LinearLayout
+            android:id="@+id/screentime_apps_container"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/screentime_heading"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:letterSpacing="0.06"
-                android:text="ЭКРАННОЕ ВРЕМЯ"
-                android:textColor="#B3FFFFFF"
-                android:textSize="10sp"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/screentime_total"
-                android:layout_width="wrap_content"
+                <ImageView
+                    android:layout_width="9dp"
+                    android:layout_height="9dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_dot_app1" />
+
+                <TextView
+                    android:id="@+id/app_name_1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="TikTok"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="0 м"
-                android:textColor="#FFFFFFFF"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+                android:layout_marginTop="5dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="9dp"
+                    android:layout_height="9dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_dot_app2" />
+
+                <TextView
+                    android:id="@+id/app_name_2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="Google"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="9dp"
+                    android:layout_height="9dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_dot_app3" />
+
+                <TextView
+                    android:id="@+id/app_name_3"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="Chrome"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
         </LinearLayout>
 
         <ImageView
             android:id="@+id/screentime_refresh"
-            android:layout_width="34dp"
-            android:layout_height="34dp"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="6dp"
             android:background="@drawable/bg_glass_well"
             android:contentDescription="Обновить"
-            android:padding="8dp"
+            android:padding="7dp"
             android:src="@drawable/ic_refresh" />
     </LinearLayout>
 
-    <!-- Permission Hint Container (shown when PACKAGE_USAGE_STATS is not granted) -->
-    <LinearLayout
-        android:id="@+id/screentime_permission_box"
+    <!-- Bottom: Large Samsung-style total time + thick 20dp segmented pill bar -->
+    <TextView
+        android:id="@+id/screentime_total"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="10dp"
-        android:layout_weight="1"
-        android:background="@drawable/bg_glass_pill_control"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="12dp"
-        android:visibility="gone">
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="4 ч. 13 мин."
+        android:textColor="#FFFFFFFF"
+        android:textSize="26sp"
+        android:textStyle="bold" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="Нет доступа к статистике использования"
-            android:textColor="#FFFFFFFF"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:gravity="center"
-            android:text="Нажмите, чтобы дать доступ"
-            android:textColor="#CCB9A2FF"
-            android:textSize="12sp" />
-    </LinearLayout>
-
-    <!-- Top 3 Real Apps List with Hairline #1FFFFFFF Dividers -->
-    <LinearLayout
-        android:id="@+id/screentime_apps_container"
+    <ImageView
+        android:id="@+id/screentime_bar"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="20dp"
         android:layout_marginTop="8dp"
-        android:layout_weight="1"
-        android:gravity="center_vertical"
-        android:orientation="vertical">
-
-        <!-- App Row 1 -->
-        <LinearLayout
-            android:id="@+id/app_row_1_container"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <ImageView
-                android:id="@+id/app_icon_1"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:background="@drawable/bg_glass_well"
-                android:contentDescription="Приложение 1"
-                android:padding="4dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/ic_apps" />
-
-            <TextView
-                android:id="@+id/app_name_1"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_weight="1"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="Нет данных"
-                android:textColor="#FFFFFFFF"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/app_time_1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="—"
-                android:textColor="#CCFFFFFF"
-                android:textSize="12sp" />
-        </LinearLayout>
-
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="#1FFFFFFF"
-            android:contentDescription="@null" />
-
-        <!-- App Row 2 -->
-        <LinearLayout
-            android:id="@+id/app_row_2_container"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <ImageView
-                android:id="@+id/app_icon_2"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:background="@drawable/bg_glass_well"
-                android:contentDescription="Приложение 2"
-                android:padding="4dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/ic_apps" />
-
-            <TextView
-                android:id="@+id/app_name_2"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_weight="1"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="—"
-                android:textColor="#E6FFFFFF"
-                android:textSize="13sp" />
-
-            <TextView
-                android:id="@+id/app_time_2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="—"
-                android:textColor="#B3FFFFFF"
-                android:textSize="12sp" />
-        </LinearLayout>
-
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="#1FFFFFFF"
-            android:contentDescription="@null" />
-
-        <!-- App Row 3 -->
-        <LinearLayout
-            android:id="@+id/app_row_3_container"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <ImageView
-                android:id="@+id/app_icon_3"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:background="@drawable/bg_glass_well"
-                android:contentDescription="Приложение 3"
-                android:padding="4dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/ic_apps" />
-
-            <TextView
-                android:id="@+id/app_name_3"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_weight="1"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="—"
-                android:textColor="#CCFFFFFF"
-                android:textSize="13sp" />
-
-            <TextView
-                android:id="@+id/app_time_3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="—"
-                android:textColor="#99FFFFFF"
-                android:textSize="12sp" />
-        </LinearLayout>
-    </LinearLayout>
+        android:contentDescription="Шкала экранного времени"
+        android:scaleType="fitXY" />
 </LinearLayout>

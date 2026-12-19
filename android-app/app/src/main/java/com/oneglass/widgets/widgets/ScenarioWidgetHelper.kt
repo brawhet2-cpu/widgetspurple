@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
 import android.provider.Settings
+import android.view.View
 import android.widget.RemoteViews
 import com.oneglass.widgets.R
 import com.oneglass.widgets.SamsungAppLauncher
@@ -80,6 +81,7 @@ object ScenarioWidgetHelper {
             "setBackgroundResource",
             if (isActive) R.drawable.bg_glass_well_active else R.drawable.bg_glass_well
         )
+        views.setViewVisibility(R.id.scenario_active_dot, if (isActive) View.VISIBLE else View.GONE)
 
         val pi = PendingIntent.getBroadcast(
             context,

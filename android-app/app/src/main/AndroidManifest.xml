@@ -103,7 +103,7 @@
                 android:resource="@xml/widget_info_devicecare" />
         </receiver>
 
-        <!-- 5. Weather (2x1 capsule) -->
+        <!-- 5. Weather & Clock (4x1 capsule) -->
         <receiver
             android:name=".widgets.WeatherClockWidgetProvider"
             android:exported="true"
@@ -112,6 +112,7 @@
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="com.oneglass.widgets.ACTION_REFRESH_WEATHER" />
                 <action android:name="com.oneglass.widgets.ACTION_OPEN_WEATHER" />
+                <action android:name="com.oneglass.widgets.ACTION_OPEN_WEATHER_CLOCK" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"

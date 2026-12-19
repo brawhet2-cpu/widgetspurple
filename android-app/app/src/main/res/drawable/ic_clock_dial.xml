@@ -1,43 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="160dp"
-    android:height="160dp"
+    android:width="180dp"
+    android:height="180dp"
     android:viewportWidth="120"
     android:viewportHeight="120">
-    <!-- Circular frosted glass inner clock face -->
+    <!-- Full-size circular frosted inner dial filling almost entire 120x120 viewport -->
     <path
-        android:fillColor="#24FFFFFF"
-        android:strokeColor="#33FFFFFF"
-        android:strokeWidth="1.2"
-        android:pathData="M60,5 A55,55 0 1,1 59.99,5 Z" />
+        android:fillColor="#26FFFFFF"
+        android:strokeColor="#3DFFFFFF"
+        android:strokeWidth="1.4"
+        android:pathData="M60,2.5 A57.5,57.5 0 1,1 59.99,2.5 Z" />
 
-    <!-- 4 cardinal hour ticks -->
-    <path android:strokeColor="#E6FFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M60,11 L60,19" />
-    <path android:strokeColor="#E6FFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M109,60 L101,60" />
-    <path android:strokeColor="#E6FFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M60,109 L60,101" />
-    <path android:strokeColor="#E6FFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M11,60 L19,60" />
+    <!-- 4 bold high-contrast cardinal hour ticks -->
+    <path android:strokeColor="#F5FFFFFF" android:strokeWidth="3.4" android:strokeLineCap="round" android:pathData="M60,8 L60,18.5" />
+    <path android:strokeColor="#F5FFFFFF" android:strokeWidth="3.4" android:strokeLineCap="round" android:pathData="M112,60 L101.5,60" />
+    <path android:strokeColor="#F5FFFFFF" android:strokeWidth="3.4" android:strokeLineCap="round" android:pathData="M60,112 L60,101.5" />
+    <path android:strokeColor="#F5FFFFFF" android:strokeWidth="3.4" android:strokeLineCap="round" android:pathData="M8,60 L18.5,60" />
 
-    <!-- 8 regular hour ticks -->
-    <path android:strokeColor="#80FFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M84.5,17.6 L81,23.6" />
-    <path android:strokeColor="#80FFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M102.4,35.5 L96.4,39" />
-    <path android:strokeColor="#80FFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M102.4,84.5 L96.4,81" />
-    <path android:strokeColor="#80FFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M84.5,102.4 L81,96.4" />
-    <path android:strokeColor="#80FFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M35.5,102.4 L39,96.4" />
-    <path android:strokeColor="#80FFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M17.6,84.5 L23.6,81" />
-    <path android:strokeColor="#80FFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M17.6,35.5 L23.6,39" />
-    <path android:strokeColor="#80FFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M35.5,17.6 L39,23.6" />
-
-    <!-- Subtle intermediate minute dots -->
-    <path android:fillColor="#45FFFFFF" android:pathData="M72.7,12.7 A1.1,1.1 0 1,1 72.69,12.7 Z" />
-    <path android:fillColor="#45FFFFFF" android:pathData="M94.6,25.4 A1.1,1.1 0 1,1 94.59,25.4 Z" />
-    <path android:fillColor="#45FFFFFF" android:pathData="M107.3,47.3 A1.1,1.1 0 1,1 107.29,47.3 Z" />
-    <path android:fillColor="#45FFFFFF" android:pathData="M107.3,72.7 A1.1,1.1 0 1,1 107.29,72.7 Z" />
-    <path android:fillColor="#45FFFFFF" android:pathData="M94.6,94.6 A1.1,1.1 0 1,1 94.59,94.6 Z" />
-    <path android:fillColor="#45FFFFFF" android:pathData="M72.7,107.3 A1.1,1.1 0 1,1 72.69,107.3 Z" />
-    <path android:fillColor="#45FFFFFF" android:pathData="M47.3,107.3 A1.1,1.1 0 1,1 47.29,107.3 Z" />
-    <path android:fillColor="#45FFFFFF" android:pathData="M25.4,94.6 A1.1,1.1 0 1,1 25.39,94.6 Z" />
-    <path android:fillColor="#45FFFFFF" android:pathData="M12.7,72.7 A1.1,1.1 0 1,1 12.69,72.7 Z" />
-    <path android:fillColor="#45FFFFFF" android:pathData="M12.7,47.3 A1.1,1.1 0 1,1 12.69,47.3 Z" />
-    <path android:fillColor="#45FFFFFF" android:pathData="M25.4,25.4 A1.1,1.1 0 1,1 25.39,25.4 Z" />
-    <path android:fillColor="#45FFFFFF" android:pathData="M47.3,12.7 A1.1,1.1 0 1,1 47.29,12.7 Z" />
+    <!-- 8 sharp regular hour ticks -->
+    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M86,15 L81.8,22.2" />
+    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M105,34 L97.8,38.2" />
+    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M105,86 L97.8,81.8" />
+    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M86,105 L81.8,97.8" />
+    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M34,105 L38.2,97.8" />
+    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M15,86 L22.2,81.8" />
+    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M15,34 L22.2,38.2" />
+    <path android:strokeColor="#B3FFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M34,15 L38.2,22.2" />
 </vector>

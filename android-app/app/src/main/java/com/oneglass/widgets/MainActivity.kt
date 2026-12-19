@@ -232,10 +232,10 @@ class MainActivity : AppCompatActivity() {
         val container = findViewById<LinearLayout>(R.id.widget_pin_list)
         val widgets = listOf(
             "1. Часы (2×2)" to AnalogClockWidgetProvider::class.java,
-            "2. Экранное время (4×2)" to ScreenTimeWidgetProvider::class.java,
+            "2. Экранное время (2×2)" to ScreenTimeWidgetProvider::class.java,
             "3. Батарея (2×1)" to BatteryWidgetProvider::class.java,
-            "4. Оптимизация ОЗУ (2×1)" to DeviceCareWidgetProvider::class.java,
-            "5. Погода (2×1)" to WeatherClockWidgetProvider::class.java,
+            "4. Оптимизация ОЗУ и памяти (4×1)" to DeviceCareWidgetProvider::class.java,
+            "5. Погода и время (4×1)" to WeatherClockWidgetProvider::class.java,
             "6. Режим «Сон» (2×1)" to SleepWidgetProvider::class.java,
             "7. Сценарий 1 (2×1)" to Scenario1WidgetProvider::class.java,
             "8. Сценарий 2 (2×1)" to Scenario2WidgetProvider::class.java

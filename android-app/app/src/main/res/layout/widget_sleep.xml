@@ -6,24 +6,39 @@
     android:background="@drawable/bg_glass_capsule"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="10dp"
-    android:paddingEnd="14dp"
-    android:paddingTop="8dp"
-    android:paddingBottom="8dp">
+    android:padding="8dp">
 
-    <ImageView
-        android:id="@+id/sleep_icon"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:background="@drawable/bg_glass_well"
-        android:contentDescription="@string/widget_sleep_label"
-        android:padding="9dp"
-        android:src="@drawable/ic_moon_sleep" />
+    <!-- Large 54dp circle + 10dp active indicator dot at top-right -->
+    <FrameLayout
+        android:layout_width="54dp"
+        android:layout_height="54dp">
+
+        <ImageView
+            android:id="@+id/sleep_icon"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:background="@drawable/bg_glass_well"
+            android:contentDescription="@string/widget_sleep_label"
+            android:padding="13dp"
+            android:src="@drawable/ic_moon_sleep" />
+
+        <ImageView
+            android:id="@+id/sleep_active_dot"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="2dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_dot_active"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="6dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -32,21 +47,23 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
+            android:includeFontPadding="false"
             android:maxLines="1"
             android:text="Сон"
             android:textColor="#FFFFFFFF"
-            android:textSize="14sp"
+            android:textSize="17sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/sleep_status"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="3dp"
             android:ellipsize="end"
+            android:includeFontPadding="false"
             android:maxLines="1"
             android:text="Выкл."
             android:textColor="#CCFFFFFF"
-            android:textSize="11sp" />
+            android:textSize="14sp" />
     </LinearLayout>
 </LinearLayout>
