@@ -4,27 +4,27 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- 76dp capsule with 6dp padding and 64dp concentric circle (6 + 64 + 6 = 76dp) -->
+    <!-- 74dp translucent glass capsule with 7dp padding and concentric 60dp circle (7 + 60 + 7 = 74dp) -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="76dp"
+        android:layout_height="74dp"
         android:layout_gravity="center_vertical"
         android:background="@drawable/bg_glass_capsule"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="6dp">
+        android:padding="7dp">
 
         <FrameLayout
-            android:layout_width="64dp"
-            android:layout_height="64dp">
+            android:layout_width="60dp"
+            android:layout_height="60dp">
 
             <ImageView
                 android:id="@+id/scenario_icon"
-                android:layout_width="64dp"
-                android:layout_height="64dp"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
                 android:background="@drawable/bg_glass_well"
                 android:contentDescription="Сценарий"
-                android:padding="18dp"
+                android:padding="16dp"
                 android:src="@drawable/ic_bolt_white" />
 
             <ImageView
@@ -32,14 +32,14 @@
                 android:layout_width="10dp"
                 android:layout_height="10dp"
                 android:layout_gravity="top|end"
-                android:layout_marginTop="3dp"
-                android:layout_marginEnd="3dp"
+                android:layout_marginTop="2dp"
+                android:layout_marginEnd="2dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_dot_active"
                 android:visibility="gone" />
         </FrameLayout>
 
-        <!-- Single clean centered label (no duplicate subtitle) -->
+        <!-- Single clean centered label -->
         <TextView
             android:id="@+id/scenario_title"
             android:layout_width="0dp"

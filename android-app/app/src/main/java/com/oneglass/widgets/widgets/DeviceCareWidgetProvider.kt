@@ -18,9 +18,11 @@ class DeviceCareWidgetProvider : AppWidgetProvider() {
 
     companion object {
         const val ACTION_OPTIMIZE_DEVICE = "com.oneglass.widgets.ACTION_OPTIMIZE_DEVICE"
+        const val ACTION_REFRESH_DEVICECARE = "com.oneglass.widgets.ACTION_REFRESH_DEVICECARE"
+        const val ACTION_OPEN_DEVICECARE = "com.oneglass.widgets.ACTION_OPEN_DEVICECARE"
 
         fun updateWidget(context: Context, manager: AppWidgetManager, widgetId: Int) {
-            // Storage (StatFs)
+            // Real Storage (StatFs)
             val stat = StatFs(Environment.getDataDirectory().path)
             val totalStorageGb = (stat.blockCountLong * stat.blockSizeLong) / (1024.0 * 1024.0 * 1024.0)
             val freeStorageGb = (stat.availableBlocksLong * stat.blockSizeLong) / (1024.0 * 1024.0 * 1024.0)
@@ -31,7 +33,7 @@ class DeviceCareWidgetProvider : AppWidgetProvider() {
                 50
             }
 
-            // RAM (ActivityManager)
+            // Real RAM (ActivityManager)
             val am = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
             val memInfo = ActivityManager.MemoryInfo()
             am.getMemoryInfo(memInfo)
@@ -53,16 +55,29 @@ class DeviceCareWidgetProvider : AppWidgetProvider() {
             views.setProgressBar(R.id.ram_progress, 100, ramPct, false)
             views.setTextViewText(R.id.ram_text, ramText)
 
-            val pi = PendingIntent.getBroadcast(
+            // Left section (broom + label): refresh Storage/RAM metrics in place
+            val refreshPi = PendingIntent.getBroadcast(
                 context,
                 4001,
                 Intent(context, DeviceCareWidgetProvider::class.java).apply {
-                    action = ACTION_OPTIMIZE_DEVICE
+                    action = ACTION_REFRESH_DEVICECARE
                 },
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
-            views.setOnClickPendingIntent(R.id.devicecare_root, pi)
-            views.setOnClickPendingIntent(R.id.devicecare_icon, pi)
+            views.setOnClickPendingIntent(R.id.devicecare_left_section, refreshPi)
+            views.setOnClickPendingIntent(R.id.devicecare_icon, refreshPi)
+
+            // Right section (bars): open Samsung Device Care (com.samsung.android.lool)
+            val openPi = PendingIntent.getBroadcast(
+                context,
+                4002,
+                Intent(context, DeviceCareWidgetProvider::class.java).apply {
+                    action = ACTION_OPEN_DEVICECARE
+                },
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            views.setOnClickPendingIntent(R.id.devicecare_right_section, openPi)
+
             manager.updateAppWidget(widgetId, views)
         }
     }
@@ -73,11 +88,19 @@ class DeviceCareWidgetProvider : AppWidgetProvider() {
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
-        if (intent.action == ACTION_OPTIMIZE_DEVICE) {
-            val manager = AppWidgetManager.getInstance(context)
-            val ids = manager.getAppWidgetIds(ComponentName(context, DeviceCareWidgetProvider::class.java))
-            ids.forEach { updateWidget(context, manager, it) }
-            SamsungAppLauncher.openDeviceCare(context)
+        when (intent.action) {
+            ACTION_REFRESH_DEVICECARE -> {
+                val manager = AppWidgetManager.getInstance(context)
+                val ids = manager.getAppWidgetIds(ComponentName(context, DeviceCareWidgetProvider::class.java))
+                ids.forEach { updateWidget(context, manager, it) }
+            }
+            ACTION_OPEN_DEVICECARE,
+            ACTION_OPTIMIZE_DEVICE -> {
+                val manager = AppWidgetManager.getInstance(context)
+                val ids = manager.getAppWidgetIds(ComponentName(context, DeviceCareWidgetProvider::class.java))
+                ids.forEach { updateWidget(context, manager, it) }
+                SamsungAppLauncher.openDeviceCare(context)
+            }
         }
     }
 }

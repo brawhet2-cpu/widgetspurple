@@ -4,39 +4,65 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- 76dp capsule with 6dp padding and 64dp concentric broom circle (no truncated title) -->
+    <!-- 74dp translucent glass capsule: 46% left [60dp broom circle + Оптимиз...], 54% right [two 26dp bars] -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="76dp"
+        android:layout_height="74dp"
         android:layout_gravity="center_vertical"
         android:background="@drawable/bg_glass_capsule"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="6dp">
+        android:padding="7dp"
+        android:weightSum="100">
 
-        <ImageView
-            android:id="@+id/devicecare_icon"
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:background="@drawable/bg_glass_well_active"
-            android:contentDescription="@string/widget_devicecare_label"
-            android:padding="18dp"
-            android:src="@drawable/ic_broom_white" />
-
-        <!-- Full remaining width: two 24dp pill bars with 6dp gap -->
+        <!-- Left 46%: Click refreshes RAM & Storage -->
         <LinearLayout
+            android:id="@+id/devicecare_left_section"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="46"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/devicecare_icon"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/bg_glass_well_active"
+                android:contentDescription="@string/widget_devicecare_label"
+                android:padding="16dp"
+                android:src="@drawable/ic_broom_white" />
+
+            <TextView
+                android:id="@+id/devicecare_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:singleLine="true"
+                android:text="Оптимизация"
+                android:textColor="#FFFFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Right 54%: Two compact plump 26dp pill bars; click opens Samsung Device Care -->
+        <LinearLayout
+            android:id="@+id/devicecare_right_section"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_marginEnd="10dp"
-            android:layout_weight="1"
+            android:layout_weight="54"
             android:gravity="center_vertical"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingEnd="6dp">
 
-            <!-- Top Bar: Storage (#C4B7D6) -->
+            <!-- Top Bar: Storage (#C2BCFF) -->
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="24dp">
+                android:layout_height="26dp">
 
                 <ProgressBar
                     android:id="@+id/storage_progress"
@@ -44,7 +70,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:max="100"
-                    android:progress="78"
+                    android:progress="75"
                     android:progressDrawable="@drawable/progress_storage_lavender" />
 
                 <LinearLayout
@@ -52,8 +78,8 @@
                     android:layout_height="match_parent"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="9dp"
-                    android:paddingEnd="10dp">
+                    android:paddingStart="8dp"
+                    android:paddingEnd="9dp">
 
                     <ImageView
                         android:layout_width="14dp"
@@ -65,27 +91,27 @@
                         android:id="@+id/storage_text"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
+                        android:layout_marginStart="5dp"
                         android:layout_weight="1"
                         android:ellipsize="end"
                         android:gravity="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:shadowColor="#B3000000"
+                        android:shadowColor="#99000000"
                         android:shadowDx="0"
                         android:shadowDy="1"
-                        android:shadowRadius="3"
-                        android:text="200,7 ГБ / 256 ГБ"
+                        android:shadowRadius="2.5"
+                        android:text="0,0 ГБ / 0 ГБ"
                         android:textColor="#FFFFFFFF"
-                        android:textSize="12sp"
+                        android:textSize="11.5sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </FrameLayout>
 
-            <!-- Bottom Bar: RAM (#9E8FB2) -->
+            <!-- Bottom Bar: RAM (#9D94FF) -->
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="24dp"
+                android:layout_height="26dp"
                 android:layout_marginTop="6dp">
 
                 <ProgressBar
@@ -94,7 +120,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:max="100"
-                    android:progress="67"
+                    android:progress="65"
                     android:progressDrawable="@drawable/progress_ram_lavender" />
 
                 <LinearLayout
@@ -102,8 +128,8 @@
                     android:layout_height="match_parent"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="9dp"
-                    android:paddingEnd="10dp">
+                    android:paddingStart="8dp"
+                    android:paddingEnd="9dp">
 
                     <ImageView
                         android:layout_width="14dp"
@@ -115,19 +141,19 @@
                         android:id="@+id/ram_text"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
+                        android:layout_marginStart="5dp"
                         android:layout_weight="1"
                         android:ellipsize="end"
                         android:gravity="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:shadowColor="#B3000000"
+                        android:shadowColor="#99000000"
                         android:shadowDx="0"
                         android:shadowDy="1"
-                        android:shadowRadius="3"
-                        android:text="5,4 ГБ / 8 ГБ"
+                        android:shadowRadius="2.5"
+                        android:text="0,0 ГБ / 0 ГБ"
                         android:textColor="#FFFFFFFF"
-                        android:textSize="12sp"
+                        android:textSize="11.5sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </FrameLayout>

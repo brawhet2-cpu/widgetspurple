@@ -4,7 +4,6 @@
     android:height="180dp"
     android:viewportWidth="120"
     android:viewportHeight="120">
-    <!-- Crisp pure white minute hand with dark graphite pivot -->
     <path
         android:pathData="M60,60 L60,17"
         android:strokeColor="#FFFFFFFF"
@@ -14,6 +13,6 @@
         android:fillColor="#FFFFFFFF"
         android:pathData="M60,55 A5,5 0 1,1 59.99,55 Z" />
     <path
-        android:fillColor="#212027"
+        android:fillColor="#1C1D2A"
         android:pathData="M60,57.5 A2.5,2.5 0 1,1 59.99,57.5 Z" />
 </vector>

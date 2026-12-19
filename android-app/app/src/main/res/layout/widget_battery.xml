@@ -4,10 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- 76dp capsule with 6dp padding so the 64dp battery rings sit concentrically inside -->
+    <!-- 74dp translucent glass capsule with 6dp padding for massive full-height dual battery rings -->
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="76dp"
+        android:layout_height="74dp"
         android:layout_gravity="center_vertical"
         android:background="@drawable/bg_glass_capsule"
         android:padding="6dp">

@@ -54,17 +54,17 @@ class BatteryWidgetProvider : AppWidgetProvider() {
         }
 
         private fun renderDualRings(phonePct: Int, isCharging: Boolean): Bitmap {
-            // 432x192 fills the 64dp inner height of the 76dp capsule concentrically
-            val w = 432
+            // Massive thick Samsung-style dual rings filling almost the full 62dp inner height
+            val w = 420
             val h = 192
             val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(bmp)
 
-            val radius = 82f
-            val stroke = 20f
+            val stroke = 30f
+            val radius = 77f
             val cy = 96f
 
-            // Left Ring: Smartphone Battery concentric with left capsule arc
+            // Left Ring: Smartphone Battery (#9D94FF active arc)
             drawBatteryRing(
                 canvas = canvas,
                 cx = 96f,
@@ -75,10 +75,10 @@ class BatteryWidgetProvider : AppWidgetProvider() {
                 isCharging = isCharging
             )
 
-            // Right Ring: Secondary accessory slot concentric with right capsule arc
+            // Right Ring: Secondary accessory slot (#28FFFFFF)
             drawEmptyRing(
                 canvas = canvas,
-                cx = 336f,
+                cx = 324f,
                 cy = cy,
                 r = radius,
                 stroke = stroke
@@ -98,61 +98,60 @@ class BatteryWidgetProvider : AppWidgetProvider() {
         ) {
             val rect = RectF(cx - r, cy - r, cx + r, cy + r)
 
-            // Inactive track (#22FFFFFF)
+            // Empty track (#28FFFFFF)
             val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.STROKE
                 strokeWidth = stroke
                 strokeCap = Paint.Cap.ROUND
-                color = Color.parseColor("#22FFFFFF")
+                color = Color.parseColor("#28FFFFFF")
             }
             canvas.drawArc(rect, 135f, 270f, false, trackPaint)
 
-            // Flat solid muted dusty lavender arc (#9E8FB2, no gradient)
+            // Thick chunky cool periwinkle arc (#9D94FF)
             val activePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.STROKE
                 strokeWidth = stroke
                 strokeCap = Paint.Cap.ROUND
-                color = Color.parseColor("#9E8FB2")
+                color = Color.parseColor("#9D94FF")
             }
             val sweep = (pct.coerceIn(0, 100) / 100f) * 270f
             canvas.drawArc(rect, 135f, sweep, false, activePaint)
 
-            // Crisp white phone glyph in center
+            // Crisp white phone icon centered inside the thick ring
             val phonePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = Color.WHITE
                 style = Paint.Style.FILL
             }
-            val phoneRect = RectF(cx - 22f, cy - 44f, cx + 22f, cy + 16f)
-            canvas.drawRoundRect(phoneRect, 8f, 8f, phonePaint)
+            val phoneRect = RectF(cx - 19f, cy - 38f, cx + 19f, cy + 14f)
+            canvas.drawRoundRect(phoneRect, 7f, 7f, phonePaint)
 
-            // Cutout matches frosted dark background (#212027)
             val innerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.parseColor("#212027")
+                color = Color.parseColor("#232536")
                 style = Paint.Style.FILL
             }
             if (isCharging) {
                 val bolt = Path().apply {
-                    moveTo(cx + 3f, cy - 32f)
-                    lineTo(cx - 10f, cy - 12f)
-                    lineTo(cx - 1f, cy - 12f)
+                    moveTo(cx + 3f, cy - 27f)
+                    lineTo(cx - 9f, cy - 10f)
+                    lineTo(cx - 1f, cy - 10f)
                     lineTo(cx - 4f, cy + 5f)
-                    lineTo(cx + 10f, cy - 16f)
-                    lineTo(cx + 1f, cy - 16f)
+                    lineTo(cx + 9f, cy - 13f)
+                    lineTo(cx + 1f, cy - 13f)
                     close()
                 }
                 canvas.drawPath(bolt, innerPaint)
             } else {
-                canvas.drawRoundRect(RectF(cx - 6f, cy - 37f, cx + 6f, cy - 33f), 2f, 2f, innerPaint)
+                canvas.drawRoundRect(RectF(cx - 5.5f, cy - 31f, cx + 5.5f, cy - 27.5f), 2f, 2f, innerPaint)
             }
 
-            // Bold battery number in bottom ring opening
+            // Large bold battery percentage (~16sp+ bold #FFFFFF) in bottom arc gap
             val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = Color.WHITE
-                textSize = 46f
+                textSize = 52f
                 textAlign = Paint.Align.CENTER
                 isFakeBoldText = true
             }
-            canvas.drawText(pct.toString(), cx, cy + 76f, textPaint)
+            canvas.drawText(pct.toString(), cx, cy + 78f, textPaint)
         }
 
         private fun drawEmptyRing(
@@ -167,7 +166,7 @@ class BatteryWidgetProvider : AppWidgetProvider() {
                 style = Paint.Style.STROKE
                 strokeWidth = stroke
                 strokeCap = Paint.Cap.ROUND
-                color = Color.parseColor("#22FFFFFF")
+                color = Color.parseColor("#28FFFFFF")
             }
             canvas.drawArc(rect, 135f, 270f, false, trackPaint)
         }

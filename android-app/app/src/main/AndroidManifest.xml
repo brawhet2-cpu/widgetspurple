@@ -5,6 +5,9 @@
     <uses-permission
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
@@ -89,7 +92,7 @@
                 android:resource="@xml/widget_info_battery" />
         </receiver>
 
-        <!-- 4. Device Care Optimization (2x1 capsule) -->
+        <!-- 4. Device Care Optimization (4x1 capsule) -->
         <receiver
             android:name=".widgets.DeviceCareWidgetProvider"
             android:exported="true"
@@ -97,6 +100,8 @@
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="com.oneglass.widgets.ACTION_OPTIMIZE_DEVICE" />
+                <action android:name="com.oneglass.widgets.ACTION_REFRESH_DEVICECARE" />
+                <action android:name="com.oneglass.widgets.ACTION_OPEN_DEVICECARE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"

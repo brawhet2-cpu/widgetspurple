@@ -5,7 +5,7 @@
     <string name="widget_screentime_label">OneGlass · Экранное время (2×2)</string>
     <string name="widget_battery_label">OneGlass · Батарея (2×1)</string>
     <string name="widget_devicecare_label">OneGlass · Оптимизация (4×1)</string>
-    <string name="widget_weather_label">OneGlass · Погода и время (4×1)</string>
+    <string name="widget_weather_label">OneGlass · Погода и время (3×1)</string>
     <string name="widget_sleep_label">OneGlass · Сон (2×1)</string>
     <string name="widget_scenario1_label">OneGlass · Сценарий 1 (2×1)</string>
     <string name="widget_scenario2_label">OneGlass · Сценарий 2 (2×1)</string>

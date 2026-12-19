@@ -4,34 +4,34 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Compact 76dp capsule with all elements aligned on one horizontal centerline -->
+    <!-- Compact 3x1 translucent glass capsule (74dp tall) with tight spacing and no center gap -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="76dp"
+        android:layout_height="74dp"
         android:layout_gravity="center_vertical"
         android:background="@drawable/bg_glass_capsule"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="16dp"
-        android:paddingEnd="18dp"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
         android:paddingTop="6dp"
         android:paddingBottom="6dp">
 
-        <!-- Left: 48dp weather icon -->
+        <!-- Left: Large 50dp weather icon -->
         <ImageView
             android:id="@+id/weather_icon"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
             android:contentDescription="@string/widget_weather_label"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_weather_cloud_moon" />
 
-        <!-- Center-Left: 30sp temperature + city -->
+        <!-- Tightly adjacent temp (30sp bold) + city (14.5sp) -->
         <LinearLayout
             android:id="@+id/weather_info_section"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:gravity="center_vertical"
             android:orientation="vertical">
@@ -63,7 +63,7 @@
                     android:id="@+id/weather_city"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="3dp"
                     android:layout_weight="1"
                     android:ellipsize="end"
                     android:includeFontPadding="false"
@@ -74,12 +74,12 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Right: Date + Live Time aligned on same horizontal centerline -->
+        <!-- Right: Date (13.5sp) + Live Time (24sp bold) -->
         <LinearLayout
             android:id="@+id/weather_clock_section"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="6dp"
             android:gravity="end|center_vertical"
             android:orientation="vertical">
 
@@ -87,17 +87,17 @@
                 android:id="@+id/weather_date"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:format12Hour="EEE, d MMMM"
-                android:format24Hour="EEE, d MMMM"
+                android:format12Hour="EEE, d MMM"
+                android:format24Hour="EEE, d MMM"
                 android:includeFontPadding="false"
-                android:textColor="#CCFFFFFF"
-                android:textSize="13sp" />
+                android:textColor="#DDFFFFFF"
+                android:textSize="13.5sp" />
 
             <TextClock
                 android:id="@+id/weather_clock"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
+                android:layout_marginTop="2dp"
                 android:format12Hour="h:mm"
                 android:format24Hour="H:mm"
                 android:includeFontPadding="false"

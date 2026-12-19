@@ -2,6 +2,7 @@ package com.oneglass.widgets.widgets
 
 import android.app.AppOpsManager
 import android.app.PendingIntent
+import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
@@ -39,6 +40,16 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
         const val ACTION_OPEN_WELLBEING = "com.oneglass.widgets.ACTION_OPEN_WELLBEING"
         const val ACTION_GRANT_USAGE = "com.oneglass.widgets.ACTION_GRANT_USAGE"
 
+        private val EXCLUDED_PACKAGES = setOf(
+            "com.sec.android.app.launcher",
+            "com.android.systemui",
+            "android",
+            "com.samsung.android.honeyboard",
+            "com.google.android.inputmethod.latin",
+            "com.samsung.android.incallui",
+            "com.samsung.android.app.aodservice"
+        )
+
         fun hasUsageAccess(context: Context): Boolean {
             val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
             val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -61,6 +72,7 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
         fun updateWidget(context: Context, manager: AppWidgetManager, widgetId: Int) {
             val views = RemoteViews(context.packageName, R.layout.widget_screentime)
 
+            // Refresh button always recalculates real stats and updates the widget
             val refreshPi = PendingIntent.getBroadcast(
                 context,
                 2001,
@@ -72,10 +84,13 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.screentime_refresh, refreshPi)
 
             if (!hasUsageAccess(context)) {
-                views.setViewVisibility(R.id.screentime_permission_box, View.VISIBLE)
-                views.setViewVisibility(R.id.screentime_apps_container, View.GONE)
+                views.setViewVisibility(R.id.app_row_1, View.VISIBLE)
+                views.setViewVisibility(R.id.app_dot_1, View.GONE)
+                views.setTextViewText(R.id.app_name_1, "Дайте доступ в настройках")
+                views.setViewVisibility(R.id.app_row_2, View.GONE)
+                views.setViewVisibility(R.id.app_row_3, View.GONE)
                 views.setTextViewText(R.id.screentime_total, formatStyledDuration(0L))
-                views.setImageViewBitmap(R.id.screentime_bar, drawSegmentedBar(emptyList()))
+                views.setImageViewBitmap(R.id.screentime_bar, drawSegmentedBar(emptyList(), 0L))
 
                 val grantPi = PendingIntent.getBroadcast(
                     context,
@@ -86,26 +101,39 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                 )
                 views.setOnClickPendingIntent(R.id.screentime_root, grantPi)
-                views.setOnClickPendingIntent(R.id.screentime_permission_box, grantPi)
                 manager.updateAppWidget(widgetId, views)
                 return
             }
 
-            views.setViewVisibility(R.id.screentime_permission_box, View.GONE)
-            views.setViewVisibility(R.id.screentime_apps_container, View.VISIBLE)
-
             val (topApps, totalMs) = queryTodayUsage(context)
             views.setTextViewText(R.id.screentime_total, formatStyledDuration(totalMs))
 
+            val rowIds = intArrayOf(R.id.app_row_1, R.id.app_row_2, R.id.app_row_3)
             val nameIds = intArrayOf(R.id.app_name_1, R.id.app_name_2, R.id.app_name_3)
-            for (i in 0 until 3) {
-                val item = topApps.getOrNull(i)
-                views.setTextViewText(nameIds[i], item?.label ?: "—")
+
+            if (topApps.isEmpty()) {
+                views.setViewVisibility(R.id.app_row_1, View.VISIBLE)
+                views.setViewVisibility(R.id.app_dot_1, View.GONE)
+                views.setTextViewText(R.id.app_name_1, "Сегодня пока нет данных")
+                views.setViewVisibility(R.id.app_row_2, View.GONE)
+                views.setViewVisibility(R.id.app_row_3, View.GONE)
+            } else {
+                views.setViewVisibility(R.id.app_dot_1, View.VISIBLE)
+                for (i in 0 until 3) {
+                    val item = topApps.getOrNull(i)
+                    if (item != null) {
+                        views.setViewVisibility(rowIds[i], View.VISIBLE)
+                        views.setTextViewText(nameIds[i], item.label)
+                    } else {
+                        views.setViewVisibility(rowIds[i], View.GONE)
+                    }
+                }
             }
 
-            val segmentValues = topApps.map { it.durationMs.toFloat().coerceAtLeast(1f) }
-            views.setImageViewBitmap(R.id.screentime_bar, drawSegmentedBar(segmentValues))
+            val segmentValues = topApps.map { it.durationMs.toFloat().coerceAtLeast(0f) }
+            views.setImageViewBitmap(R.id.screentime_bar, drawSegmentedBar(segmentValues, totalMs))
 
+            // Main card opens Samsung Digital Wellbeing (com.samsung.android.forest)
             val openPi = PendingIntent.getBroadcast(
                 context,
                 2003,
@@ -130,8 +158,6 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
                 }
                 val startOfDay = cal.timeInMillis
                 val now = System.currentTimeMillis()
-                val stats = usm.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, startOfDay, now)
-                if (stats.isNullOrEmpty()) return emptyList<AppUsageItem>() to 0L
 
                 val pm = context.packageManager
                 val homeIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
@@ -139,19 +165,32 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
                     .mapNotNull { it.activityInfo?.packageName }
                     .toSet()
 
-                val aggregated = mutableMapOf<String, Long>()
-                for (item in stats) {
-                    val pkg = item.packageName ?: continue
-                    val ms = item.totalTimeInForeground
-                    if (ms < 10_000L) continue
-                    if (pkg == context.packageName || pkg in launcherPkgs) continue
-                    if (pkg == "com.android.systemui" || pkg == "android") continue
-                    if (pm.getLaunchIntentForPackage(pkg) == null) continue
-                    aggregated[pkg] = (aggregated[pkg] ?: 0L) + ms
+                // 1. Accurate today-only (00:00 -> now) calculation via UsageEvents
+                val aggregated = computeUsageFromEvents(usm, startOfDay, now)
+
+                // 2. Fallback to queryAndAggregateUsageStats if UsageEvents returned nothing
+                if (aggregated.isEmpty()) {
+                    val statsMap = usm.queryAndAggregateUsageStats(startOfDay, now)
+                    for ((pkg, stat) in statsMap) {
+                        val ms = stat.totalTimeInForeground
+                        if (ms > 0L) {
+                            aggregated[pkg] = (aggregated[pkg] ?: 0L) + ms
+                        }
+                    }
                 }
 
-                val totalMs = aggregated.values.sum()
-                val top3 = aggregated.entries
+                // Filter out launchers, system UI, and this widget app
+                val filtered = mutableMapOf<String, Long>()
+                for ((pkg, ms) in aggregated) {
+                    if (ms < 10_000L) continue
+                    if (pkg == context.packageName) continue
+                    if (pkg in EXCLUDED_PACKAGES || pkg in launcherPkgs) continue
+                    if (pm.getLaunchIntentForPackage(pkg) == null) continue
+                    filtered[pkg] = ms
+                }
+
+                val totalMs = filtered.values.sum()
+                val top3 = filtered.entries
                     .sortedByDescending { it.value }
                     .take(3)
                     .mapNotNull { (pkg, ms) -> resolveAppItem(pm, pkg, ms) }
@@ -160,6 +199,55 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
             } catch (_: Exception) {
                 emptyList<AppUsageItem>() to 0L
             }
+        }
+
+        private fun computeUsageFromEvents(
+            usm: UsageStatsManager,
+            startOfDay: Long,
+            now: Long
+        ): MutableMap<String, Long> {
+            val totals = mutableMapOf<String, Long>()
+            val activeStart = mutableMapOf<String, Long>()
+            val events = usm.queryEvents(startOfDay, now) ?: return totals
+            val event = UsageEvents.Event()
+
+            while (events.hasNextEvent()) {
+                events.getNextEvent(event)
+                val pkg = event.packageName ?: continue
+                val ts = event.timeStamp.coerceIn(startOfDay, now)
+
+                when (event.eventType) {
+                    UsageEvents.Event.ACTIVITY_RESUMED -> {
+                        activeStart[pkg] = ts
+                    }
+                    UsageEvents.Event.ACTIVITY_PAUSED,
+                    UsageEvents.Event.ACTIVITY_STOPPED -> {
+                        val started = activeStart.remove(pkg)
+                        if (started != null && ts > started) {
+                            totals[pkg] = (totals[pkg] ?: 0L) + (ts - started)
+                        }
+                    }
+                    UsageEvents.Event.SCREEN_NON_INTERACTIVE,
+                    UsageEvents.Event.DEVICE_SHUTDOWN -> {
+                        // Close any open foreground session when screen turns off
+                        for ((openPkg, started) in activeStart) {
+                            if (ts > started) {
+                                totals[openPkg] = (totals[openPkg] ?: 0L) + (ts - started)
+                            }
+                        }
+                        activeStart.clear()
+                    }
+                }
+            }
+
+            // Close any app still actively open right now (cap single open session to 2h safety)
+            for ((openPkg, started) in activeStart) {
+                val delta = (now - started).coerceIn(0L, 2 * 60 * 60 * 1000L)
+                if (delta > 0L) {
+                    totals[openPkg] = (totals[openPkg] ?: 0L) + delta
+                }
+            }
+            return totals
         }
 
         private fun resolveAppItem(pm: PackageManager, pkg: String, ms: Long): AppUsageItem? {
@@ -182,7 +270,7 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
             fun appendNum(text: String) {
                 val start = sb.length
                 sb.append(text)
-                sb.setSpan(AbsoluteSizeSpan(26, true), start, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                sb.setSpan(AbsoluteSizeSpan(28, true), start, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             }
 
             fun appendUnit(text: String) {
@@ -203,25 +291,26 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
             return sb
         }
 
-        private fun drawSegmentedBar(values: List<Float>): Bitmap {
+        private fun drawSegmentedBar(values: List<Float>, totalMs: Long): Bitmap {
+            // 480x66 matches 22dp height with 11dp corner radius (33px at 3x density)
             val w = 480
-            val h = 56
+            val h = 66
             val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(bmp)
             val paint = Paint(Paint.ANTI_ALIAS_FLAG)
             val radius = h / 2f
 
-            // Track background (#22FFFFFF)
-            paint.color = Color.parseColor("#22FFFFFF")
+            // Airy translucent track (#24FFFFFF)
+            paint.color = Color.parseColor("#24FFFFFF")
             canvas.drawRoundRect(RectF(0f, 0f, w.toFloat(), h.toFloat()), radius, radius, paint)
 
-            if (values.isEmpty()) return bmp
+            if (values.isEmpty() || totalMs <= 0L) return bmp
 
-            val sum = values.sum().coerceAtLeast(1f) * 1.14f
+            val denom = maxOf(totalMs.toFloat(), values.sum().coerceAtLeast(1f))
             val colors = intArrayOf(
-                Color.parseColor("#9E8FB2"),
-                Color.parseColor("#C4B7D6"),
-                Color.parseColor("#786D8A")
+                Color.parseColor("#9D94FF"),
+                Color.parseColor("#C2BCFF"),
+                Color.parseColor("#736BBE")
             )
 
             canvas.save()
@@ -232,10 +321,12 @@ class ScreenTimeWidgetProvider : AppWidgetProvider() {
 
             var left = 0f
             values.forEachIndexed { idx, v ->
-                val segW = (v / sum) * w.toFloat()
-                paint.color = colors.getOrElse(idx) { colors.last() }
-                canvas.drawRect(left, 0f, left + segW, h.toFloat(), paint)
-                left += segW
+                val segW = (v / denom) * w.toFloat()
+                if (segW > 0f) {
+                    paint.color = colors.getOrElse(idx) { colors.last() }
+                    canvas.drawRect(left, 0f, left + segW, h.toFloat(), paint)
+                    left += segW
+                }
             }
             canvas.restore()
             return bmp

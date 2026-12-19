@@ -4,10 +4,10 @@
     android:height="180dp"
     android:viewportWidth="120"
     android:viewportHeight="120">
-    <!-- Calm light smoky lavender hour hand (#C4B7D6) -->
+    <!-- Cool light periwinkle hour hand (#C2BCFF) -->
     <path
         android:pathData="M60,60 L60,30"
-        android:strokeColor="#C4B7D6"
+        android:strokeColor="#C2BCFF"
         android:strokeWidth="6.4"
         android:strokeLineCap="round" />
 </vector>
