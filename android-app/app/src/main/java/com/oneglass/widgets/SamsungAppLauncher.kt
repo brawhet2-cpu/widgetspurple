@@ -2,6 +2,7 @@ package com.oneglass.widgets
 
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.provider.AlarmClock
 import android.provider.Settings
 
@@ -54,7 +55,31 @@ object SamsungAppLauncher {
         }
     }
 
-    private fun launchPackage(context: Context, packageName: String): Boolean {
+    fun openWifiPanel(context: Context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            try {
+                val panelIntent = Intent(Settings.Panel.ACTION_WIFI).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                context.startActivity(panelIntent)
+                return
+            } catch (_: Exception) {
+                // fallback below
+            }
+        }
+        launchFallback(context, Intent(Settings.ACTION_WIFI_SETTINGS))
+    }
+
+    fun openBluetoothSettings(context: Context) {
+        launchFallback(context, Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+    }
+
+    fun openAppPackage(context: Context, packageName: String) {
+        if (packageName.isNotBlank() && launchPackage(context, packageName)) return
+        launchFallback(context, Intent(Settings.ACTION_SETTINGS))
+    }
+
+    fun launchPackage(context: Context, packageName: String): Boolean {
         return try {
             val intent = context.packageManager.getLaunchIntentForPackage(packageName)
             if (intent != null) {

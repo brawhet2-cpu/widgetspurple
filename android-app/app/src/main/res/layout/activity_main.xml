@@ -2,128 +2,345 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0C0D13"
+    android:background="#0C0D14"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="32dp">
 
+        <!-- Header -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="OneGlass UI"
-            android:textColor="#F5F6FE"
-            android:textSize="26sp"
+            android:textColor="#FFFFFFFF"
+            android:textSize="28sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Стеклянные виджеты Samsung One UI с реальными данными телефона."
-            android:textColor="#9A9DB6"
-            android:textSize="14sp" />
+            android:layout_marginTop="4dp"
+            android:text="8 виджетов Samsung One UI в стиле тёмного матового стекла"
+            android:textColor="#B3FFFFFF"
+            android:textSize="13sp" />
 
-        <!-- Weather City Config -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
-            android:text="Город для виджета погоды (Open-Meteo)"
-            android:textColor="#E5E6F8"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
+        <!-- Card 1: Permissions -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:orientation="horizontal">
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_glass_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.06"
+                android:text="РАЗРЕШЕНИЯ СИСТЕМЫ"
+                android:textColor="#CCB9A2FF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <!-- Permission Row 1: Usage Access -->
+            <LinearLayout
+                android:id="@+id/btn_perm_usage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_glass_pill_control"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Статистика использования"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Для виджета «Экранное время»"
+                        android:textColor="#99FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/status_perm_usage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="Не выдано"
+                    android:textColor="#CCB9A2FF"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Permission Row 2: DND Access -->
+            <LinearLayout
+                android:id="@+id/btn_perm_dnd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_glass_pill_control"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Режим «Не беспокоить»"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Для виджета «Сон» и «Без звука»"
+                        android:textColor="#99FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/status_perm_dnd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="Не выдано"
+                    android:textColor="#CCB9A2FF"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Card 2: Weather City -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_glass_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.06"
+                android:text="ПОГОДА (OPEN-METEO)"
+                android:textColor="#CCB9A2FF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
 
             <EditText
                 android:id="@+id/input_city"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="46dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_glass_card"
-                android:hint="Например: Облучье"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_glass_pill_control"
+                android:hint="Введите город (например, Облучье)"
                 android:inputType="textCapWords"
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
-                android:textColor="#FFFFFF"
-                android:textColorHint="#888BA6"
+                android:textColor="#FFFFFFFF"
+                android:textColorHint="#80FFFFFF"
                 android:textSize="14sp" />
 
-            <Button
+            <TextView
                 android:id="@+id/btn_save_city"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="46dp"
-                android:layout_marginStart="8dp"
-                android:backgroundTint="#C5C2F0"
-                android:text="Обновить"
-                android:textAllCaps="false"
-                android:textColor="#13141F" />
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_glass_button_accent"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="Сохранить и обновить погоду"
+                android:textColor="#13141F"
+                android:textSize="14sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Real Data Permissions -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Доступы для реальных данных"
-            android:textColor="#E5E6F8"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/btn_perm_usage"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="8dp"
-            android:backgroundTint="#1E2030"
-            android:text="1. Доступ к экранному времени (Цифр. благополучие)"
-            android:textAllCaps="false"
-            android:textColor="#F2F3FA" />
-
-        <Button
-            android:id="@+id/btn_perm_dnd"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="6dp"
-            android:backgroundTint="#1E2030"
-            android:text="2. Доступ к режиму «Не беспокоить» (для «Сон»)"
-            android:textAllCaps="false"
-            android:textColor="#F2F3FA" />
-
-        <Button
-            android:id="@+id/btn_perm_bt"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="6dp"
-            android:backgroundTint="#1E2030"
-            android:text="3. Доступ к Bluetooth (заряд Galaxy Buds / Watch)"
-            android:textAllCaps="false"
-            android:textColor="#F2F3FA" />
-
-        <!-- One-Tap Pin Widgets to Samsung One UI Home Screen -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Добавить виджеты на рабочий стол One UI"
-            android:textColor="#E5E6F8"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
+        <!-- Card 3: Scenario 1 & Scenario 2 Configurator -->
         <LinearLayout
-            android:id="@+id/widget_pin_list"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:orientation="vertical" />
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_glass_card"
+            android:orientation="vertical"
+            android:padding="18dp">
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.06"
+                android:text="СЦЕНАРИЙ 1"
+                android:textColor="#CCB9A2FF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/input_scenario1_title"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_glass_pill_control"
+                android:hint="Название кнопки (например, Быстрая зарядка)"
+                android:inputType="textCapSentences"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="#FFFFFFFF"
+                android:textColorHint="#80FFFFFF"
+                android:textSize="14sp" />
+
+            <Spinner
+                android:id="@+id/spinner_scenario1_action"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_glass_pill_control"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:popupBackground="#1D1E2A" />
+
+            <Spinner
+                android:id="@+id/spinner_scenario1_app"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_glass_pill_control"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:popupBackground="#1D1E2A"
+                android:visibility="gone" />
+
+            <!-- Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                android:background="#1FFFFFFF" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.06"
+                android:text="СЦЕНАРИЙ 2"
+                android:textColor="#CCB9A2FF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/input_scenario2_title"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_glass_pill_control"
+                android:hint="Название кнопки (например, Без звука)"
+                android:inputType="textCapSentences"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="#FFFFFFFF"
+                android:textColorHint="#80FFFFFF"
+                android:textSize="14sp" />
+
+            <Spinner
+                android:id="@+id/spinner_scenario2_action"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_glass_pill_control"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:popupBackground="#1D1E2A" />
+
+            <Spinner
+                android:id="@+id/spinner_scenario2_app"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_glass_pill_control"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:popupBackground="#1D1E2A"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/btn_save_scenarios"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_glass_button_accent"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="Сохранить настройки сценариев"
+                android:textColor="#13141F"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Card 4: One-Tap Pin All 8 Widgets -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_glass_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.06"
+                android:text="ДОБАВИТЬ ВИДЖЕТЫ НА ЭКРАН ONE UI"
+                android:textColor="#CCB9A2FF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/widget_pin_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

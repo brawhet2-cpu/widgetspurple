@@ -1,13 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <corners android:radius="999dp" />
-    <gradient
-        android:angle="315"
-        android:startColor="#8538394F"
-        android:centerColor="#6E28293B"
-        android:endColor="#7A323347" />
-    <stroke
-        android:width="1.2dp"
-        android:color="#48E8EAFF" />
-</shape>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Base frosted smoky-lavender capsule fill -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <gradient
+                android:angle="315"
+                android:startColor="#CC2C2D3A"
+                android:endColor="#B31A1B24" />
+        </shape>
+    </item>
+    <!-- Soft diagonal specular sheen -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <gradient
+                android:angle="315"
+                android:startColor="#1EFFFFFF"
+                android:centerColor="#05FFFFFF"
+                android:endColor="#08B9A2FF" />
+        </shape>
+    </item>
+    <!-- Crisp 1.2dp glass edge rim -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <solid android:color="#00000000" />
+            <stroke
+                android:width="1.2dp"
+                android:color="#4DFFFFFF" />
+        </shape>
+    </item>
+</layer-list>

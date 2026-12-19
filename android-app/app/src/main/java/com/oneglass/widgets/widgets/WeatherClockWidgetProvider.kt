@@ -20,38 +20,40 @@ class WeatherClockWidgetProvider : AppWidgetProvider() {
     companion object {
         const val ACTION_REFRESH_WEATHER = "com.oneglass.widgets.ACTION_REFRESH_WEATHER"
         const val ACTION_OPEN_WEATHER = "com.oneglass.widgets.ACTION_OPEN_WEATHER"
-        const val ACTION_OPEN_WEATHER_CLOCK = "com.oneglass.widgets.ACTION_OPEN_WEATHER_CLOCK"
         private val executor = Executors.newSingleThreadExecutor()
 
         fun renderCached(context: Context, manager: AppWidgetManager, widgetId: Int) {
             val prefs = context.getSharedPreferences("oneglass_prefs", Context.MODE_PRIVATE)
             val city = prefs.getString("weather_city", "Облучье") ?: "Облучье"
-            val temp = prefs.getString("weather_temp_cached", "--°") ?: "--°"
+            val temp = prefs.getString("weather_temp_cached", "-2°") ?: "-2°"
+            val status = prefs.getString("weather_status_cached", "Пасмурно") ?: "Пасмурно"
+            val code = prefs.getInt("weather_code_cached", 3)
+            val isDay = prefs.getInt("weather_is_day_cached", 0) == 1
 
             val views = RemoteViews(context.packageName, R.layout.widget_weather)
-            views.setTextViewText(R.id.weather_city, city)
             views.setTextViewText(R.id.weather_temp, temp)
+            views.setTextViewText(R.id.weather_meta, "$status · $city")
+            views.setImageViewResource(R.id.weather_icon, pickWeatherIcon(code, isDay))
 
-            val weatherPi = PendingIntent.getBroadcast(
+            val refreshPi = PendingIntent.getBroadcast(
                 context,
-                1006,
+                5001,
+                Intent(context, WeatherClockWidgetProvider::class.java).apply {
+                    action = ACTION_REFRESH_WEATHER
+                },
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            views.setOnClickPendingIntent(R.id.weather_icon, refreshPi)
+
+            val openPi = PendingIntent.getBroadcast(
+                context,
+                5002,
                 Intent(context, WeatherClockWidgetProvider::class.java).apply {
                     action = ACTION_OPEN_WEATHER
                 },
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
-            views.setOnClickPendingIntent(R.id.weather_icon, weatherPi)
-            views.setOnClickPendingIntent(R.id.weather_info_section, weatherPi)
-
-            val clockPi = PendingIntent.getBroadcast(
-                context,
-                1010,
-                Intent(context, WeatherClockWidgetProvider::class.java).apply {
-                    action = ACTION_OPEN_WEATHER_CLOCK
-                },
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            )
-            views.setOnClickPendingIntent(R.id.weather_clock_section, clockPi)
+            views.setOnClickPendingIntent(R.id.weather_root, openPi)
 
             manager.updateAppWidget(widgetId, views)
         }
@@ -63,7 +65,9 @@ class WeatherClockWidgetProvider : AppWidgetProvider() {
                     val city = prefs.getString("weather_city", "Облучье") ?: "Облучье"
                     val encodedCity = URLEncoder.encode(city, "UTF-8")
 
-                    val geoUrl = URL("https://geocoding-api.open-meteo.com/v1/search?name=$encodedCity&count=1&language=ru&format=json")
+                    val geoUrl = URL(
+                        "https://geocoding-api.open-meteo.com/v1/search?name=$encodedCity&count=1&language=ru&format=json"
+                    )
                     val geoJson = JSONObject(readUrl(geoUrl))
                     val results = geoJson.optJSONArray("results")
                     if (results != null && results.length() > 0) {
@@ -72,19 +76,25 @@ class WeatherClockWidgetProvider : AppWidgetProvider() {
                         val lon = first.getDouble("longitude")
                         val resolvedName = first.optString("name", city)
 
-                        val weatherUrl = URL("https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&current=temperature_2m")
-                        val weatherJson = JSONObject(readUrl(weatherUrl))
-                        val tempVal = Math.round(
-                            weatherJson.getJSONObject("current").getDouble("temperature_2m")
+                        val weatherUrl = URL(
+                            "https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&current=temperature_2m,weather_code,is_day"
                         )
+                        val weatherJson = JSONObject(readUrl(weatherUrl))
+                        val current = weatherJson.getJSONObject("current")
+                        val tempVal = Math.round(current.getDouble("temperature_2m"))
+                        val code = current.optInt("weather_code", 3)
+                        val isDay = current.optInt("is_day", 0)
 
                         prefs.edit()
                             .putString("weather_city", resolvedName)
                             .putString("weather_temp_cached", "${tempVal}°")
+                            .putString("weather_status_cached", mapWmoStatus(code))
+                            .putInt("weather_code_cached", code)
+                            .putInt("weather_is_day_cached", isDay)
                             .apply()
                     }
                 } catch (_: Exception) {
-                    // Keep last cached weather if offline
+                    // Keep last cached forecast when offline
                 } finally {
                     val manager = AppWidgetManager.getInstance(context)
                     val ids = manager.getAppWidgetIds(
@@ -93,6 +103,27 @@ class WeatherClockWidgetProvider : AppWidgetProvider() {
                     ids.forEach { renderCached(context, manager, it) }
                     onDone()
                 }
+            }
+        }
+
+        private fun mapWmoStatus(code: Int): String {
+            return when (code) {
+                0 -> "Ясно"
+                1, 2 -> "Облачно"
+                3 -> "Пасмурно"
+                45, 48 -> "Туман"
+                51, 53, 55, 61, 63, 65, 80, 81, 82 -> "Дождь"
+                71, 73, 75, 77, 85, 86 -> "Снег"
+                95, 96, 99 -> "Гроза"
+                else -> "Пасмурно"
+            }
+        }
+
+        private fun pickWeatherIcon(code: Int, isDay: Boolean): Int {
+            return when (code) {
+                71, 73, 75, 77, 85, 86 -> R.drawable.ic_weather_snow
+                51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99 -> R.drawable.ic_weather_rain
+                else -> if (isDay) R.drawable.ic_weather_sun_cloud else R.drawable.ic_weather_cloud_moon
             }
         }
 
@@ -127,9 +158,6 @@ class WeatherClockWidgetProvider : AppWidgetProvider() {
                 SamsungAppLauncher.openWeather(context)
                 val pendingResult = goAsync()
                 fetchAndRefresh(context) { pendingResult.finish() }
-            }
-            ACTION_OPEN_WEATHER_CLOCK -> {
-                SamsungAppLauncher.openClock(context)
             }
         }
     }

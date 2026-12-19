@@ -23,7 +23,7 @@ class AnalogClockWidgetProvider : AppWidgetProvider() {
             }
             val pi = PendingIntent.getBroadcast(
                 context,
-                1009,
+                1001,
                 openIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )

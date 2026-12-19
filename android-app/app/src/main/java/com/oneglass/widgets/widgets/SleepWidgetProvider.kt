@@ -7,14 +7,19 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.provider.Settings
 import android.widget.RemoteViews
 import com.oneglass.widgets.R
-import com.oneglass.widgets.SamsungAppLauncher
 
 class SleepWidgetProvider : AppWidgetProvider() {
 
     companion object {
         const val ACTION_TOGGLE_SLEEP = "com.oneglass.widgets.ACTION_TOGGLE_SLEEP"
+
+        fun isDndGranted(context: Context): Boolean {
+            val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            return nm.isNotificationPolicyAccessGranted
+        }
 
         fun updateWidget(context: Context, manager: AppWidgetManager, widgetId: Int) {
             val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -26,15 +31,15 @@ class SleepWidgetProvider : AppWidgetProvider() {
                 "setBackgroundResource",
                 if (dndActive) R.drawable.bg_glass_well_active else R.drawable.bg_glass_well
             )
-            views.setTextViewText(R.id.sleep_status, if (dndActive) "Активен" else "Выкл.")
+            views.setTextViewText(R.id.sleep_title, "Сон")
+            views.setTextViewText(R.id.sleep_status, if (dndActive) "Вкл." else "Выкл.")
 
-            val toggleIntent = Intent(context, SleepWidgetProvider::class.java).apply {
-                action = ACTION_TOGGLE_SLEEP
-            }
             val pi = PendingIntent.getBroadcast(
                 context,
-                1001,
-                toggleIntent,
+                6001,
+                Intent(context, SleepWidgetProvider::class.java).apply {
+                    action = ACTION_TOGGLE_SLEEP
+                },
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             views.setOnClickPendingIntent(R.id.sleep_root, pi)
@@ -57,8 +62,14 @@ class SleepWidgetProvider : AppWidgetProvider() {
                     if (currentlyOn) NotificationManager.INTERRUPTION_FILTER_ALL
                     else NotificationManager.INTERRUPTION_FILTER_PRIORITY
                 )
+            } else {
+                val settingsIntent = Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                context.startActivity(settingsIntent)
             }
-            SamsungAppLauncher.openModesAndRoutines(context)
+
+            // Immediately refresh widget UI
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, SleepWidgetProvider::class.java))
             ids.forEach { updateWidget(context, manager, it) }
